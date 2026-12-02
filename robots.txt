@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /forma-portfolio/
+Disallow: /forma-portfolio/api/
+Sitemap: https://denisaganin12-creator.github.io/forma-portfolio/sitemap.xml

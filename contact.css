@@ -1,0 +1,373 @@
+.brief {
+  --brief-ink: #f2ece4;
+  --brief-muted: #b4aea1;
+  --brief-accent: #ff826c;
+  --brief-rule: #6e655c;
+  --brief-surface: #191816;
+  --brief-selected: #32201b;
+  padding: clamp(4.5rem, 9vw, 9.5rem) var(--page-gutter, 5vw);
+  background: #10100f;
+  border-block-start: 1px solid #38332e;
+  color: var(--brief-ink);
+  color-scheme: dark;
+}
+.brief-inner {
+  max-width: var(--max-width, 1592px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+}
+.brief-kicker {
+  color: var(--brief-muted);
+}
+.brief h2 {
+  font: 500 clamp(3.35rem, 7vw, 7.5rem) / 0.88 var(--serif, Georgia, serif);
+  letter-spacing: -0.055em;
+  margin: 0.24em 0 0.3em;
+}
+.brief h2 span {
+  color: var(--brief-accent);
+}
+.brief-copy {
+  max-width: 33ch;
+  color: var(--brief-muted);
+}
+.brief-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.35rem;
+}
+.brief-channels a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--brief-accent);
+}
+.brief-form {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+  padding-top: 0.5rem;
+}
+.brief-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.brief-field {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+.brief-field label,
+.brief-fieldset legend,
+.brief-budget summary {
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.017em;
+  line-height: 1.35;
+}
+.brief-field input,
+.brief-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--brief-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--brief-ink);
+  font: inherit;
+  font-size: 1rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.14rem 0.62rem;
+  transition:
+    border-color 180ms ease,
+    background-color 200ms ease;
+}
+.brief-field :is(input, textarea)::placeholder {
+  color: var(--brief-muted);
+  opacity: 1;
+}
+.brief-field textarea {
+  resize: vertical;
+}
+.brief-field :is(input, textarea):focus {
+  outline: 0;
+  border-color: var(--brief-ink);
+  background: var(--brief-surface);
+  box-shadow: inset 0 -1px var(--brief-accent);
+}
+.brief-field :is(input, textarea):focus-visible {
+  outline: 1px solid var(--brief-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.brief-field :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--brief-accent);
+  box-shadow: inset 0 -1px var(--brief-accent);
+}
+.brief-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.brief-fieldset legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+.brief-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.brief-choice {
+  position: relative;
+  display: inline-flex;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+.brief-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.brief-choice span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.84rem;
+  border: 1px solid var(--brief-rule);
+  border-radius: 100vw;
+  color: var(--brief-ink);
+  font-size: 0.92rem;
+  font-weight: 520;
+  line-height: 1.25;
+  pointer-events: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.brief-choice span::before {
+  content: "";
+  flex: none;
+  width: 0.68rem;
+  height: 0.68rem;
+  border: 1px solid var(--brief-rule);
+  border-radius: 50%;
+  transition:
+    border-color 170ms ease,
+    background-color 170ms ease,
+    box-shadow 170ms ease;
+}
+.brief-choice:hover span,
+.brief-choice input:focus-visible + span {
+  border-color: var(--brief-ink);
+}
+.brief-choice input:focus-visible + span {
+  outline: 2px solid var(--brief-accent);
+  outline-offset: 2px;
+}
+.brief-choice input:checked + span {
+  border-color: var(--brief-accent);
+  background: var(--brief-selected);
+  color: #ffd2c6;
+}
+.brief-choice input:checked + span::before {
+  border-color: var(--brief-accent);
+  background: var(--brief-accent);
+  box-shadow: inset 0 0 0 2px var(--brief-selected);
+}
+.brief-choice input:disabled {
+  cursor: progress;
+}
+.brief-choice input:disabled + span {
+  opacity: 0.65;
+}
+.brief-budget {
+  border-block: 1px solid var(--brief-rule);
+}
+.brief-budget summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  min-height: 3rem;
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+.brief-budget summary::-webkit-details-marker {
+  display: none;
+}
+.brief-budget-value {
+  margin-inline-start: auto;
+  color: var(--brief-muted);
+  font-weight: 400;
+  font-size: 0.875rem;
+  text-align: end;
+}
+.brief-budget-value:empty {
+  display: none;
+}
+.brief-budget summary i {
+  margin-inline-start: auto;
+  flex: none;
+  width: 0.43rem;
+  height: 0.43rem;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: translate(-2px, -2px) rotate(45deg);
+  transition: transform 230ms ease;
+}
+.brief-budget-value:not(:empty) + i {
+  margin-inline-start: 0;
+}
+.brief-budget summary:hover {
+  color: var(--brief-accent);
+}
+.brief-budget[open] summary i {
+  transform: translate(-2px, 2px) rotate(225deg);
+}
+.brief-budget .brief-choices {
+  padding-block: 0.2rem 1rem;
+}
+.brief-error {
+  margin: 0.36rem 0 0;
+  color: var(--brief-accent);
+  font-size: 0.86rem;
+  line-height: 1.38;
+}
+.brief-error[hidden] {
+  display: none;
+}
+.brief-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.2rem;
+}
+.brief-submit {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.7rem;
+  min-height: 3.2rem;
+  padding: 0.6rem 0.7rem 0.6rem 1.25rem;
+  border: 1px solid var(--brief-accent);
+  border-radius: 100vw;
+  background: var(--brief-accent);
+  color: #171311;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.brief-submit:not(:disabled):hover {
+  background: #ffab92;
+  border-color: #ffab92;
+}
+.brief-submit:disabled {
+  cursor: progress;
+}
+.brief :is(.brief-submit, .brief-budget summary):focus-visible {
+  outline: 2px solid var(--brief-accent);
+  outline-offset: 3px;
+}
+.brief-arrow {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.88em;
+  font-style: normal;
+  transition: transform 210ms ease;
+}
+.brief-submit:not(:disabled):hover .brief-arrow {
+  transform: translate(2px, -2px);
+}
+.brief-transport {
+  color: var(--brief-muted);
+  font-size: 0.82rem;
+  max-width: 27ch;
+}
+.brief-status {
+  margin: -0.6rem 0 0;
+  color: var(--brief-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.brief-status:empty {
+  margin: -1.5rem 0 0;
+}
+.brief-status[data-kind="success"] {
+  color: #a7c695;
+}
+.brief-status[data-kind="error"] {
+  color: var(--brief-accent);
+}
+.brief-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief-budget[open] .brief-choices,
+  .brief-error:not([hidden]) {
+    animation: brief-reveal 260ms ease both;
+  }
+}
+@keyframes brief-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 820px) {
+  .brief-inner {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 530px) {
+  .brief-pair {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brief *,
+  .brief *::before {
+    transition-duration: 0.001ms;
+  }
+}
+@media (forced-colors: active) {
+  .brief-choice input:checked + span {
+    border: 2px solid Highlight;
+  }
+  .brief-choice input:checked + span::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .brief-field :is(input, textarea):focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
