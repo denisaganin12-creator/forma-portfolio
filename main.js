@@ -107,6 +107,16 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     reveals.observe(section);
 }
 
+const lightSwitch = document.querySelector(".light-switch");
+if (lightSwitch instanceof HTMLButtonElement) {
+  lightSwitch.hidden = false;
+  lightSwitch.addEventListener("click", () => {
+    const warm = lightSwitch.getAttribute("aria-pressed") !== "true";
+    lightSwitch.setAttribute("aria-pressed", String(warm));
+    lightSwitch.closest(".offer").classList.toggle("warm-light", warm);
+  });
+}
+
 const scene = document.querySelector(".hero-scene");
 const image = scene?.querySelector("img");
 if (scene instanceof HTMLElement && image instanceof HTMLImageElement) {
@@ -200,6 +210,51 @@ function schedulePage() {
 window.addEventListener("scroll", schedulePage, { passive: true });
 window.addEventListener("resize", schedulePage);
 schedulePage();
+
+const gallery = document.querySelector(".work-gallery");
+if (gallery instanceof HTMLElement) {
+  const selector = gallery.querySelector(".gallery-index");
+  const buttons = Array.from(gallery.querySelectorAll("button.gallery-tab")).filter(button => button instanceof HTMLButtonElement);
+  const panels = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+  const compact = matchMedia("(max-width: 890px)");
+  function choose(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-selected", String(i === index));
+      button.setAttribute("tabindex", i === index ? "0" : "-1");
+      panels[i].hidden = i !== index;
+    });
+  }
+  function orient() {
+    selector.setAttribute("aria-orientation", compact.matches ? "horizontal" : "vertical");
+  }
+  if (selector instanceof HTMLElement && buttons.length && panels.every(Boolean)) {
+    buttons.forEach((button, i) => {
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", button.id);
+      button.addEventListener("click", () => choose(i));
+      button.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        const nextKey = compact.matches ? "ArrowRight" : "ArrowDown";
+        const prevKey = compact.matches ? "ArrowLeft" : "ArrowUp";
+        let target = i;
+        if (event.key === nextKey) target = (i + 1) % buttons.length;
+        else if (event.key === prevKey) target = (i + buttons.length - 1) % buttons.length;
+        else if (event.key === "Home") target = 0;
+        else if (event.key === "End") target = buttons.length - 1;
+        else return;
+        event.preventDefault();
+        choose(target);
+        if (buttons[target] instanceof HTMLElement) buttons[target].focus();
+      });
+    });
+    choose(0);
+    orient();
+    compact.addEventListener("change", orient);
+    selector.hidden = false;
+    gallery.classList.add("gallery-on");
+  }
+}
+
 
 const cursor = document.querySelector(".work-cursor");
 if (cursor instanceof HTMLElement) {

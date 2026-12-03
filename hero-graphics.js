@@ -103,7 +103,7 @@ export function mountHero(scene, image) {
     const fitX = Math.min(ratio, 1),
       fitY = Math.min(1 / ratio, 1);
     gl.uniform2f(fit, fitX, fitY);
-    gl.uniform2f(focus, (1 - fitX) * 0.64, (1 - fitY) * 0.49);
+    gl.uniform2f(focus, (1 - fitX) * 0.5, (1 - fitY) * 0.5);
     gl.uniform2f(light, x, y);
     gl.uniform1f(mixIn, energy);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -152,9 +152,9 @@ export function mountHero(scene, image) {
       !enabled()
     )
       return;
-    const rect = hero.getBoundingClientRect();
-    nextX = (event.clientX - rect.left) / rect.width;
-    nextY = 1 - (event.clientY - rect.top) / rect.height;
+    const rect = canvas.getBoundingClientRect();
+    nextX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    nextY = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / rect.height));
     targetEnergy = 1;
     if (!frame) frame = requestAnimationFrame(tick);
   });
