@@ -76,15 +76,16 @@
   .work-gallery-wrap { grid-template-columns:1fr; gap:1.3rem; }
   .work-gallery-head br { display:none; }
   .work-gallery-head em { margin-left:.12em; }
-  .gallery-index { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top:1.8rem; }
+  .gallery-index { grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); margin-top:1.8rem; }
   .gallery-tab { display:flex; justify-content:center; min-height:48px; }
   .gallery-tab-name { font-size:clamp(1.15rem,3vw,1.65rem); }
-  .gallery-category { display:none; }
+  .gallery-category, .gallery-tab i { display:none; }
   .work-gallery-frame { aspect-ratio:1.62; }
 }
 @media (max-width:480px) {
   .work-gallery-head h2 { font-size:clamp(2rem,7.8vw,2.7rem); }
   .work-gallery-caption { gap:.45rem; }
+  .gallery-tab-name { font-size:clamp(.94rem,4vw,1.15rem); }
   .work-gallery-action { font-size:.76rem; gap:.25rem; }
   .gallery-print { width:80%; }
 }
