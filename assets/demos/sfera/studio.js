@@ -50,6 +50,9 @@ if (days instanceof HTMLElement && dialog instanceof HTMLDialogElement) {
   for (const button of dayButtons) {
     button.addEventListener("click", () => selectDay(button.getAttribute("data-sf-day")));
   }
+  for (const link of demo.querySelectorAll("[data-sf-jump]")) {
+    link.addEventListener("click", () => selectDay(link.getAttribute("data-sf-jump")));
+  }
   for (const slot of slots) {
     slot.removeAttribute("hidden");
     slot.addEventListener("click", () => {

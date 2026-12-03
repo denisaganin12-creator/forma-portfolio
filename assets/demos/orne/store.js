@@ -147,9 +147,18 @@ cartList.addEventListener("click", (event) => {
 });
 checkout.addEventListener("click", () => {
   if (!units.size) return;
-  units.clear();
+  const lines = [...units].map(([id, count]) => {
+    const item = products.get(id);
+    return item.name + " × " + count + " — " + currency.format(item.price * count);
+  });
+  const result = ["ORNE", "Ваш список украшений", "", ...lines, "", "Итого: " + cartTotal.textContent];
+  const file = new Blob([result.join("\n")], { type: "text/plain;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "orne-selection.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
   order.hidden = false;
-  updateCart();
   order.focus();
 });
 

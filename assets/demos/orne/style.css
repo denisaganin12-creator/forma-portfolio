@@ -348,3 +348,61 @@
     to { opacity: 1; transform: none; }
   }
 }
+.orne-piece-detail {
+  margin-bottom: .7rem;
+  color: var(--orne-muted);
+}
+.orne-piece-detail summary,
+.orne-care summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem;
+  min-height:44px;
+  color:var(--orne-ink);
+  list-style:none;
+  cursor:pointer;
+}
+.orne-piece-detail summary { font-size:.92rem; }
+.orne-piece-detail summary::-webkit-details-marker,
+.orne-care summary::-webkit-details-marker { display:none; }
+.orne-piece-detail summary::after,
+.orne-care summary::after { content:"+" / ""; color:var(--orne-accent); font-size:1.15rem; }
+.orne-piece-detail[open] summary::after,
+.orne-care details[open] summary::after { content:"−" / ""; }
+.orne-piece-detail p { margin-bottom:.55rem; font-size:.9rem; }
+.orne-piece-detail p:last-child { color:var(--orne-ink); font-weight:600; }
+.orne-studio {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(2rem,7vw,8rem);
+  align-items:center;
+  padding-block:clamp(3rem,7vw,7.5rem);
+}
+.orne-studio figure { max-width:32rem; margin:0; justify-self:center; width:100%; overflow:hidden; }
+.orne-studio figure img { width:100%; height:auto; transition:transform .65s cubic-bezier(.2,.8,.25,1); }
+@media (hover:hover) { .orne-studio figure:hover img { transform:scale(1.035); } }
+.orne-studio-copy h2,
+.orne-care h2 { font:500 clamp(3rem,6.2vw,7rem)/.88 var(--orne-serif); letter-spacing:-.05em; margin:.22em 0; }
+.orne-studio-copy p:not(.orne-overline) { max-width:37ch; }
+.orne-text-link { display:inline-flex; gap:.75rem; align-items:center; min-height:44px; margin-top:.85rem; text-decoration:underline; text-underline-offset:.25em; }
+.orne-care {
+  padding:clamp(3rem,6vw,6rem) var(--orne-gutter);
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(1.5rem,5vw,5rem);
+}
+.orne-care summary { padding:.76rem 0; font-size:clamp(1rem,1.6vw,1.3rem); }
+.orne-care details { border-bottom:1px solid var(--orne-line); }
+.orne-care details p { padding-bottom:1.1rem; max-width:44ch; color:var(--orne-muted); }
+.orne-footer nav { display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+.orne-footer nav a { min-height:44px; display:inline-flex; align-items:center; }
+@media (max-width:640px) {
+  .orne-studio,.orne-care { grid-template-columns:1fr; }
+  .orne-studio-copy { grid-row:1; }
+  .orne-header nav { gap:.45rem 1rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .orne-studio figure img { transition:none; }
+  .orne-studio figure:hover img { transform:none; }
+}
+

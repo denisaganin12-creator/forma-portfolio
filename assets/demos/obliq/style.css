@@ -1,0 +1,265 @@
+.demo-obliq {
+  --ob-papier: #ecece4;
+  --ob-ink: #20241f;
+  --ob-moss: #535c44;
+  --ob-line: #b6b9aa;
+  --ob-night: #252b25;
+  --ob-light: #eeeee7;
+  --ob-gutter: clamp(1.15rem, 5vw, 6rem);
+  --ob-sans: "Inter", "Segoe UI", sans-serif;
+  --ob-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+  margin: 0;
+  color: var(--ob-ink);
+  background: var(--ob-papier);
+  font: 400 1rem/1.58 var(--ob-sans);
+}
+.demo-obliq .obq-width {
+  width: min(91rem, calc(100% - var(--ob-gutter) * 2));
+  margin-inline: auto;
+}
+.demo-obliq .obq-site :is(h1, h2, p, figure, dl, dd) { margin: 0; }
+.demo-obliq .obq-site img { display: block; width: 100%; }
+.demo-obliq .obq-site :is(button, input, select, textarea) { font: inherit; }
+.demo-obliq .obq-site :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.demo-obliq .obq-site [hidden] { display: none !important; }
+.demo-obliq .obq-site [id] { scroll-margin-block-start: 1.5rem; }
+.demo-obliq .obq-sr,
+.demo-obliq .obq-views > input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.demo-obliq .obq-header {
+  min-height: 4.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--ob-line);
+}
+.demo-obliq .obq-logo {
+  color: inherit;
+  font: 700 2.45rem/.9 var(--ob-condensed);
+  letter-spacing: -.055em;
+  text-decoration: none;
+}
+.demo-obliq .obq-logo span { color: #788755; }
+.demo-obliq .obq-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(.52rem, 4vw, 3.8rem);
+  font-size: .88rem;
+}
+.demo-obliq .obq-header nav a,
+.demo-obliq .obq-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  text-underline-offset: .32em;
+}
+.demo-obliq .obq-header nav a:is(:hover, :focus-visible),
+.demo-obliq .obq-link { text-decoration: underline; }
+.demo-obliq .obq-header nav a:last-child { color: var(--ob-moss); font-weight: 630; }
+.demo-obliq .obq-kicker {
+  color: var(--ob-moss);
+  font-size: .72rem;
+  font-weight: 620;
+  letter-spacing: .13em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.demo-obliq .obq-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 23%);
+  align-items: end;
+  gap: clamp(.9rem, 2vw, 1.6rem) 2rem;
+  padding-block: clamp(2.4rem, 6.3vw, 6rem) clamp(2.25rem, 4vw, 4.6rem);
+}
+.demo-obliq .obq-hero-head .obq-kicker { grid-column: 1/-1; }
+.demo-obliq .obq-hero h1 {
+  font-size: clamp(3.1rem, 8.15vw, 9.2rem);
+  font-weight: 570;
+  line-height: .96;
+  letter-spacing: -.083em;
+}
+.demo-obliq .obq-hero h1 span { color: #77835d; }
+.demo-obliq .obq-hero-copy {
+  align-self: end;
+  padding-bottom: .12rem;
+  color: #444a3c;
+  font-size: clamp(.99rem, 1.25vw, 1.15rem);
+  line-height: 1.5;
+}
+.demo-obliq .obq-hero-copy p { margin-bottom: .8rem; }
+.demo-obliq .obq-link { color: var(--ob-ink); font-size: .88rem; font-weight: 610; }
+.demo-obliq .obq-hero-plate img {
+  height: clamp(19rem, 37vw, 38rem);
+  object-fit: cover;
+  object-position: center 57%;
+  background: #c4c6b7;
+}
+.demo-obliq .obq-hero-plate figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .9rem 1rem;
+  font-size: .75rem;
+  color: #4a5142;
+}
+.demo-obliq .obq-hero-plate figcaption span:first-child { font-weight: 620; }
+.demo-obliq .obq-atlas {
+  background: var(--ob-night);
+  color: var(--ob-light);
+  padding-block: clamp(3.8rem, 8vw, 8rem);
+}
+.demo-obliq .obq-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 29%);
+  gap: clamp(1rem, 2.6vw, 2rem) 2rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+.demo-obliq .obq-section-head .obq-kicker {
+  grid-column: 1/-1;
+  color: #c0c6a9;
+}
+.demo-obliq .obq-section-head > p:last-child { color: #d3d4c8; }
+.demo-obliq .obq-site h2 {
+  font-size: clamp(3rem, 6.8vw, 7rem);
+  font-weight: 530;
+  line-height: .98;
+  letter-spacing: -.072em;
+}
+.demo-obliq .obq-views {
+  position: relative;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.demo-obliq .obq-choices {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .8rem;
+}
+.demo-obliq .obq-choices label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: .9rem;
+  cursor: pointer;
+  border-bottom: 2px solid #8e9681;
+  font-size: .88rem;
+}
+.demo-obliq .obq-choices label:hover { background: #373f32; }
+.demo-obliq #outside:checked ~ .obq-choices label[for="outside"],
+.demo-obliq #inside:checked ~ .obq-choices label[for="inside"] {
+  color: #1d2419;
+  background: #c8cdb5;
+  border-color: #c8cdb5;
+}
+.demo-obliq #outside:focus-visible ~ .obq-choices label[for="outside"],
+.demo-obliq #inside:focus-visible ~ .obq-choices label[for="inside"] {
+  outline: 2px solid #f1f0e2;
+  outline-offset: 3px;
+}
+.demo-obliq #outside:checked ~ .obq-inside,
+.demo-obliq #inside:checked ~ .obq-outside { display: none; }
+.demo-obliq .obq-plate img {
+  height: clamp(16rem, 35vw, 37rem);
+  object-fit: cover;
+  object-position: center 52%;
+  background: #5a6252;
+}
+.demo-obliq .obq-plate figcaption {
+  padding-top: .75rem;
+  color: #d3d4c8;
+  font-size: .86rem;
+}
+.demo-obliq .obq-method,
+.demo-obliq .obq-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.7rem, 9vw, 9rem);
+}
+.demo-obliq :is(.obq-method,.obq-contact) .obq-kicker { margin-bottom: 1.25rem; }
+.demo-obliq .obq-method-intro { max-width: 39ch; font-size: clamp(1rem, 1.9vw, 1.42rem); }
+.demo-obliq .obq-process { margin-top: 2rem; }
+.demo-obliq .obq-process > div {
+  padding-block: .85rem;
+  border-top: 1px solid var(--ob-line);
+}
+.demo-obliq .obq-process dt { font-weight: 650; }
+.demo-obliq .obq-process dd { color: #484f40; font-size: .92rem; }
+.demo-obliq .obq-contact { background: #d7dbc8; }
+.demo-obliq .obq-contact-copy { max-width: 28rem; margin-top: 1.4rem !important; }
+.demo-obliq .obq-form { display: grid; align-content: start; gap: .88rem; }
+.demo-obliq .obq-form label { display: block; font-size: .89rem; font-weight: 570; }
+.demo-obliq .obq-form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  margin-top: .4rem;
+  padding: .58rem .75rem;
+  border: 1px solid #858e77;
+  border-radius: 0;
+  color: inherit;
+  background: #e7eadc;
+}
+.demo-obliq .obq-form textarea { resize: vertical; }
+.demo-obliq .obq-form :is(input, textarea)::placeholder { color: #555d4d; opacity: 1; }
+.demo-obliq .obq-optional { margin-inline-start: .3rem; color: #545d4d; font-weight: 400; }
+.demo-obliq #obq-form-note { color: #485242; font-size: .81rem; }
+.demo-obliq .obq-download {
+  min-height: 47px;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3rem;
+  padding-inline: .93rem;
+  border: 0;
+  background: var(--ob-night);
+  color: #f0f3e8;
+  font-weight: 620;
+  cursor: pointer;
+}
+.demo-obliq .obq-download:hover { background: #414b36; }
+.demo-obliq .obq-result { color: #39462f; font-size: .9rem; }
+.demo-obliq .obq-result:empty { display: none; }
+.demo-obliq .obq-footer { background: var(--ob-night); color: var(--ob-light); }
+.demo-obliq .obq-footer > div {
+  min-height: 5.65rem;
+  display: flex;
+  align-items: center;
+  gap: .9rem 1.55rem;
+}
+.demo-obliq .obq-footer p,
+.demo-obliq .obq-footer-link { font-size: .83rem; color: #cbd0bd; }
+.demo-obliq .obq-footer-link { margin-inline-start: auto; }
+@media (max-width: 720px) {
+  .demo-obliq .obq-hero-head,
+  .demo-obliq .obq-section-head,
+  .demo-obliq .obq-method,
+  .demo-obliq .obq-contact-grid { grid-template-columns: 1fr; }
+  .demo-obliq .obq-hero h1 { font-size: clamp(2.55rem, 10.1vw, 4.75rem); }
+  .demo-obliq .obq-hero-head { padding-block-start: 2.45rem; }
+  .demo-obliq .obq-hero-copy { max-width: 28rem; }
+  .demo-obliq .obq-hero-copy p { margin-bottom: .2rem; }
+  .demo-obliq .obq-header { min-height: 3.75rem; }
+  .demo-obliq .obq-header nav { gap: clamp(.5rem, 3vw, 1.3rem); font-size: .82rem; }
+  .demo-obliq .obq-logo { font-size: 2.12rem; }
+  .demo-obliq .obq-hero-plate img,
+  .demo-obliq .obq-plate img { object-position: 58% center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-obliq .obq-plate img { animation: obq-plate-in .32s ease-out both; }
+  @keyframes obq-plate-in { from { opacity: .25; } to { opacity: 1; } }
+}
+
