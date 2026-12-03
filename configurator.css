@@ -1,7 +1,7 @@
 .config {
   --config-choice: #24231f;
   --config-choice-hover: #31302a;
-  --config-choice-selected: #3a3028;
+  --config-choice-selected: #44392f;
   --config-mark: #cdb9a4;
   --config-focus: #d7c6b6;
   color: var(--ink, #f3efe9);
@@ -136,8 +136,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  gap: 0.5rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 0.7rem;
   background: var(--config-choice);
   color: var(--ink, #f3efe9);
@@ -153,27 +152,8 @@
 .config-choices input:checked + span {
   background: var(--config-choice-selected);
   color: #fff0e2;
-}
-.config-choices span::before {
-  content: "";
-  box-sizing: border-box;
-  flex: 0 0 0.72rem;
-  height: 0.72rem;
-  border: 1px solid #9a9186;
-  border-radius: 50%;
-}
-.config-choices input:checked + span::before {
-  border: 3px double var(--config-mark);
-}
-.config-choices input[type="checkbox"] + span::before {
-  border-radius: 0.19rem;
-}
-.config-choices input[type="checkbox"]:checked + span::before {
-  content: "✓" / "";
-  border: 0;
-  color: var(--config-mark);
-  font: 660 0.78rem / 0.72rem var(--sans, sans-serif);
-  text-align: center;
+  text-decoration: underline 1px var(--config-mark);
+  text-underline-offset: 0.23em;
 }
 .config-choices input:focus-visible + span,
 .config-panel :is(button, textarea, input[type="date"]):focus-visible {
@@ -321,13 +301,6 @@
   }
 }
 @media (forced-colors: active) {
-  .config-choices span::before {
-    border-color: ButtonText;
-  }
-  .config-choices input:checked + span::before {
-    border-color: Highlight;
-    color: Highlight;
-  }
   .config-choices input:checked + span,
   .config-progress button[aria-current="step"] {
     text-decoration: underline;

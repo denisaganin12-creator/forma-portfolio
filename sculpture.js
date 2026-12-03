@@ -106,9 +106,13 @@ function mesh(segments, sides) {
 export function mountSculpture(container, onUnavailable) {
   const canvas = container.querySelector("canvas");
   const turn = container.querySelector(".lab-turn");
+  const spinControl = container.querySelector(".lab-spin");
   const swatches = [...container.querySelectorAll("button[data-alloy]")];
-  if (!(canvas instanceof HTMLCanvasElement) || !(turn instanceof HTMLInputElement))
-    return null;
+  if (
+    !(canvas instanceof HTMLCanvasElement) ||
+    !(turn instanceof HTMLInputElement) ||
+    !(spinControl instanceof HTMLButtonElement)
+  ) return null;
   let gl;
   try {
     gl = canvas.getContext("webgl", {
@@ -173,6 +177,15 @@ export function mountSculpture(container, onUnavailable) {
   let lost = false;
   let alloy = 0;
   let drag = null;
+  let inView = false;
+  let spinning = true;
+  let automaticAngle = 0;
+  let lastFrame = 0;
+
+  const canPaint = () =>
+    active && inView && !document.hidden && settings.webgl && !lost;
+  const canSpin = () =>
+    canPaint() && settings.motion && spinning && !drag && document.activeElement !== turn;
 
   function upload() {
     const { vertices, indices } = mesh(settings.segments, settings.sides);
@@ -184,7 +197,7 @@ export function mountSculpture(container, onUnavailable) {
   }
 
   function paint() {
-    if (!active || document.hidden || !settings.webgl || lost) return;
+    if (!canPaint()) return;
     if (!count) upload();
     const cap = Math.min(window.devicePixelRatio || 1, settings.dpr);
     const w = Math.max(1, Math.round(canvas.clientWidth * cap));
@@ -200,7 +213,7 @@ export function mountSculpture(container, onUnavailable) {
       (Math.min(w, h) / h) * 0.421,
     );
     const x = -0.3;
-    const y = 0.23 + turn.valueAsNumber * Math.PI / 180;
+    const y = 0.23 + turn.valueAsNumber * Math.PI / 180 + automaticAngle;
     const z = -0.38;
     const cx = Math.cos(x),
       sx = Math.sin(x);
@@ -222,17 +235,58 @@ export function mountSculpture(container, onUnavailable) {
     gl.uniform1f(material, alloy);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
-    container.classList.add("lab-rendered");
-    turn.hidden = false;
+    if (turn.hidden) {
+      container.classList.add("lab-rendered");
+      turn.hidden = false;
+    }
+  }
+
+  function tick(time) {
+    raf = 0;
+    if (!canPaint()) return;
+    if (!canSpin()) {
+      lastFrame = 0;
+      paint();
+      return;
+    }
+    const interval = 1000 / settings.fps;
+    const elapsed = lastFrame ? time - lastFrame : 0;
+    if (!lastFrame || elapsed >= interval - 2) {
+      automaticAngle = (automaticAngle + Math.min(elapsed, 60) * 0.00029) % (2 * Math.PI);
+      lastFrame = time;
+      paint();
+      if (elapsed) graphicsQuality.reportFrame(elapsed, interval);
+    }
+    if (canSpin()) queuePaint();
   }
 
   function queuePaint() {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      paint();
-    });
+    if (!raf && canPaint()) raf = requestAnimationFrame(tick);
   }
+
+  function restartLoop() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    lastFrame = 0;
+    queuePaint();
+  }
+
+  function wrapAngle(degrees) {
+    return ((degrees + 180) % 360 + 360) % 360 - 180;
+  }
+
+  function startManualTurn() {
+    const total = wrapAngle(turn.valueAsNumber + automaticAngle * 180 / Math.PI);
+    turn.valueAsNumber = total;
+    automaticAngle = (total - turn.valueAsNumber) * Math.PI / 180;
+  }
+
+  spinControl.hidden = !settings.motion;
+  spinControl.addEventListener("click", () => {
+    spinning = !spinning;
+    spinControl.textContent = spinning ? "Остановить вращение" : "Запустить вращение";
+    restartLoop();
+  }, options);
 
   for (const swatch of swatches) {
     swatch.addEventListener(
@@ -247,11 +301,17 @@ export function mountSculpture(container, onUnavailable) {
     );
   }
   turn.addEventListener("input", queuePaint, options);
+  turn.addEventListener("focus", () => {
+    startManualTurn();
+    restartLoop();
+  }, options);
+  turn.addEventListener("blur", restartLoop, options);
   canvas.addEventListener(
     "pointerdown",
     (event) => {
       if (!active || !settings.webgl || lost || !event.isPrimary || event.button > 0)
         return;
+      startManualTurn();
       drag = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -259,6 +319,7 @@ export function mountSculpture(container, onUnavailable) {
         moved: false,
       };
       canvas.setPointerCapture(event.pointerId);
+      restartLoop();
     },
     options,
   );
@@ -269,7 +330,7 @@ export function mountSculpture(container, onUnavailable) {
       const distance = event.clientX - drag.startX;
       if (!drag.moved && Math.abs(distance) < 5) return;
       drag.moved = true;
-      turn.valueAsNumber = drag.startAngle + distance * 0.75;
+      turn.valueAsNumber = wrapAngle(drag.startAngle + distance * 0.75);
       queuePaint();
     },
     options,
@@ -281,17 +342,20 @@ export function mountSculpture(container, onUnavailable) {
       const box = canvas.getBoundingClientRect();
       const direction = (event.clientX - box.left) / box.width - 0.5;
       if (Math.abs(direction) < 0.1) return;
-      turn.valueAsNumber += 15 * Math.sign(direction);
+      turn.valueAsNumber = wrapAngle(turn.valueAsNumber + 15 * Math.sign(direction));
       queuePaint();
     },
     options,
   );
-  canvas.addEventListener("lostpointercapture", () => { drag = null; }, options);
+  canvas.addEventListener("lostpointercapture", () => {
+    drag = null;
+    restartLoop();
+  }, options);
   canvas.addEventListener(
     "webglcontextlost",
     () => {
       lost = true;
-      cancelAnimationFrame(raf);
+      restartLoop();
       turn.hidden = true;
       container.classList.remove("lab-rendered");
       onUnavailable();
@@ -301,6 +365,11 @@ export function mountSculpture(container, onUnavailable) {
 
   const resize = new ResizeObserver(paint);
   resize.observe(canvas);
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    restartLoop();
+  });
+  visibility.observe(canvas);
 
   return {
     get available() {
@@ -312,20 +381,22 @@ export function mountSculpture(container, onUnavailable) {
       if (settings.segments !== next.segments || settings.sides !== next.sides)
         count = 0;
       settings = next;
+      spinControl.hidden = !settings.motion;
       if (!settings.webgl) {
         turn.hidden = true;
         container.classList.remove("lab-rendered");
       }
-      paint();
+      restartLoop();
     },
     setActive(next) {
       if (active === next) return;
       active = next;
-      paint();
+      restartLoop();
     },
     dispose() {
       cancelAnimationFrame(raf);
       resize.disconnect();
+      visibility.disconnect();
       controller.abort();
       gl.deleteBuffer(buffer);
       gl.deleteBuffer(elementBuffer);
