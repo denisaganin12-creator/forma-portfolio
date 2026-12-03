@@ -21,11 +21,11 @@
   <link rel="icon" href="/forma-portfolio/assets/mark.png" type="image/png">
   <link rel="preload" href="/forma-portfolio/assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/forma-portfolio/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/forma-portfolio/home.css?v=e530d69a4283">
-  <script type="module" src="/forma-portfolio/main.js?v=e530d69a4283"></script>
-  <script type="module" src="/forma-portfolio/contact-client.js?v=e530d69a4283"></script>
-  <script type="module" src="/forma-portfolio/playground.js?v=e530d69a4283"></script>
-  <script type="module" src="/forma-portfolio/configurator.js?v=e530d69a4283"></script>
+  <link rel="stylesheet" href="/forma-portfolio/home.css?v=1432819cce1b">
+  <script type="module" src="/forma-portfolio/main.js?v=1432819cce1b"></script>
+  <script type="module" src="/forma-portfolio/contact-client.js?v=1432819cce1b"></script>
+  <script type="module" src="/forma-portfolio/playground.js?v=1432819cce1b"></script>
+  <script type="module" src="/forma-portfolio/configurator.js?v=1432819cce1b"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержимому</a>
@@ -154,60 +154,20 @@
           <button type="button" class="lab-tab" data-experiment="metal" aria-pressed="true" aria-controls="lab-metal">Металл</button>
           <button type="button" class="lab-tab" data-experiment="particles" aria-pressed="false" aria-controls="lab-particles">Частицы</button>
         </div>
-        <details class="lab-quality" data-lab-controls hidden>
-          <summary><span class="quality-icon" aria-hidden="true"></span><span>Графика</span><b data-quality-value>Авто</b><i class="quality-chevron" aria-hidden="true"></i></summary>
-          <div class="quality-panel">
-            <fieldset aria-describedby="lab-quality-status">
-              <legend>Качество сцены</legend>
-              <label class="quality-option">
-                <input type="radio" name="lab-quality" value="auto" aria-label="Авто" aria-describedby="quality-auto" checked>
-                <span><strong>Авто</strong><small id="quality-auto">Подбирается для устройства</small></span>
-                <i aria-hidden="true"></i>
-              </label><label class="quality-option">
-                <input type="radio" name="lab-quality" value="ultra" aria-label="Максимальное" aria-describedby="quality-ultra" >
-                <span><strong>Максимальное</strong><small id="quality-ultra">Максимум деталей</small></span>
-                <i aria-hidden="true"></i>
-              </label><label class="quality-option">
-                <input type="radio" name="lab-quality" value="high" aria-label="Высокое" aria-describedby="quality-high" >
-                <span><strong>Высокое</strong><small id="quality-high">Высокая детализация</small></span>
-                <i aria-hidden="true"></i>
-              </label><label class="quality-option">
-                <input type="radio" name="lab-quality" value="balanced" aria-label="Сбалансированное" aria-describedby="quality-balanced" >
-                <span><strong>Сбалансированное</strong><small id="quality-balanced">Баланс качества и нагрузки</small></span>
-                <i aria-hidden="true"></i>
-              </label><label class="quality-option">
-                <input type="radio" name="lab-quality" value="low" aria-label="Низкое" aria-describedby="quality-low" >
-                <span><strong>Низкое</strong><small id="quality-low">Облегчённая графика</small></span>
-                <i aria-hidden="true"></i>
-              </label><label class="quality-option">
-                <input type="radio" name="lab-quality" value="reduced" aria-label="Уменьшенное движение" aria-describedby="quality-reduced" >
-                <span><strong>Уменьшенное движение</strong><small id="quality-reduced">Без автоматического движения</small></span>
-                <i aria-hidden="true"></i>
-              </label>
-            </fieldset>
-            <p class="lab-quality-status" id="lab-quality-status"></p>
-          </div>
-        </details>
       </div>
       <div class="lab-experiment" id="lab-metal" data-lab-panel="metal" role="region" aria-label="Металлическая скульптура">
         <div class="lab-viewport">
           <img class="lab-poster" draggable="false" src="/forma-portfolio/assets/chrome.webp" alt="Переплетённая металлическая лента" width="850" height="850" loading="lazy">
           <canvas class="lab-canvas" aria-hidden="true"></canvas>
+          <input class="lab-turn" type="range" min="-180" max="180" step="5" value="0" aria-label="Поворот скульптуры в градусах" aria-describedby="lab-metal-instructions" hidden>
         </div>
-        <div class="lab-notes">
-          <p>Пространственная лента с тремя материалами. Потяните фигуру вбок или используйте стрелки.</p>
-          <div class="lab-metal-controls" data-lab-controls hidden>
-            <div class="lab-alloys" role="group" aria-label="Материал">
+        <div class="lab-notes" data-metal-controls hidden>
+          <p id="lab-metal-instructions">Потяните форму вбок, коснитесь края сцены или используйте клавиши со стрелками.</p>
+          <div class="lab-alloys" role="group" aria-label="Материал">
               <span class="lab-control-label" aria-hidden="true">Материал</span>
               <button type="button" data-alloy="0" aria-pressed="true"><i class="lab-sample sample-chrome" aria-hidden="true"></i>Хром</button>
               <button type="button" data-alloy="1" aria-pressed="false"><i class="lab-sample sample-copper" aria-hidden="true"></i>Медь</button>
               <button type="button" data-alloy="2" aria-pressed="false"><i class="lab-sample sample-graphite" aria-hidden="true"></i>Графит</button>
-            </div>
-            <div class="lab-rotate" role="group" aria-label="Поворот">
-              <button type="button" data-rotate="-1" aria-label="Повернуть влево">←</button>
-              <button type="button" data-rotate="1" aria-label="Повернуть вправо">→</button>
-            </div>
-            <button type="button" class="lab-pause" data-lab-pause aria-pressed="false"><i aria-hidden="true"></i>Пауза</button>
           </div>
         </div>
         <p class="lab-state" data-metal-status role="status" hidden></p>
@@ -260,7 +220,7 @@
   </section>
   <section class="process wrap" id="process">
     <div class="process-title reveal"><p class="kicker">Процесс</p><h2>От эскиза<br>до запуска</h2></div>
-    <ol class="steps"><li class="reveal"><span class="step-num" aria-hidden="true">01</span><div><h3>Задача и оценка</h3><p>Разбираем ваш продукт и выбираем, что человек должен сделать на сайте. Фиксируем объём, сроки и стоимость.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">02</span><div><h3>Прототип и дизайн</h3><p>Показываю структуру и первый экран на ваших материалах. Вы видите направление до того, как я сверстаю остальные страницы.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">03</span><div><h3>Рабочая версия</h3><p>Присылаю ссылку на сайт в разработке. Можно пройти весь путь клиента, проверить формы и оставить замечания.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">04</span><div><h3>Запуск и передача</h3><p>Подключаю домен, проверяю сайт на телефоне и компьютере. Передаю исходники и показываю, как обновлять контент.</p></div></li></ol>
+    <ol class="steps"><li class="reveal"><span class="step-num" aria-hidden="true">01</span><div><h3>Знакомство и задача</h3><p>Обсуждаем продукт, аудиторию и цель сайта. Договариваемся об объёме работ, сроках и стоимости.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">02</span><div><h3>Исследование</h3><p>Разбираю, как клиенты выбирают ваш продукт и какие вопросы задают перед покупкой. Смотрю, как на них отвечают конкуренты.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">03</span><div><h3>Структура</h3><p>Собираю перечень страниц и определяю, какой контент нужен на каждой. Продумываю путь до заявки или заказа.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">04</span><div><h3>Прототип</h3><p>Показываю схему ключевых экранов. На этом этапе удобно поменять последовательность и проверить, легко ли разобраться в предложении.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">05</span><div><h3>Визуальная концепция</h3><p>Делаю первый экран на ваших текстах и фотографиях. По нему согласуем композицию, шрифты, цвет и характер движения.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">06</span><div><h3>Дизайн страниц</h3><p>Дорабатываю остальные экраны, мобильную версию и состояния форм. Показываю, как страницы будут выглядеть с реальными материалами.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">07</span><div><h3>Разработка</h3><p>Собираю рабочий сайт и подключаю согласованные сервисы. Отправляю ссылку, чтобы вы могли пройти путь клиента на своём устройстве.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">08</span><div><h3>Проверка</h3><p>Тестирую формы, навигацию и скорость. Сверяю отображение на телефоне и компьютере, исправляю замечания перед запуском.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">09</span><div><h3>Запуск</h3><p>Подключаю домен, проверяю опубликованную версию и передаю исходники и инструкцию по обновлению контента.</p></div></li><li class="reveal"><span class="step-num" aria-hidden="true">10</span><div><h3>После запуска</h3><p>Согласуем, где вам может понадобиться помощь с обновлениями. Новые страницы и функции можно добавлять по мере роста проекта.</p></div></li></ol>
   </section>
   <section class="config" id="configurator" aria-labelledby="config-title">
     <div class="wrap config-layout">

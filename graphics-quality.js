@@ -54,22 +54,10 @@ const profiles = {
 };
 
 /** @typedef {typeof levels[number]} Level */
-/** @typedef {Level | "auto"} Mode */
 /** @typedef {{ level: Level } & typeof profiles.balanced} GraphicSettings */
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const coarsePointer = matchMedia("(pointer: coarse)");
-const modeKey = "forma-graphics-quality";
-const validMode = (mode) => mode === "auto" || levels.includes(mode);
-
-function readMode() {
-  try {
-    const saved = localStorage.getItem(modeKey);
-    return /** @type {Mode} */ (validMode(saved) ? saved : "auto");
-  } catch {
-    return "auto";
-  }
-}
 
 function preferredLevel() {
   const hardware =
@@ -85,15 +73,13 @@ function preferredLevel() {
   return "high";
 }
 
-/** @type {Mode} */
-let mode = readMode();
 let cap = levels.length - 1;
 let slowFrames = 0;
 let changedAt = performance.now();
 const subscribers = new Set();
 
 function effectiveProfile() {
-  const selected = mode === "auto" ? preferredLevel() : mode;
+  const selected = preferredLevel();
   const level = reducedMotion.matches
     ? "reduced"
     : levels[Math.min(levels.indexOf(selected), cap)];
@@ -122,21 +108,6 @@ function reduceOnChange(query) {
 export const graphicsQuality = {
   get current() {
     return current;
-  },
-  get mode() {
-    return mode;
-  },
-  /** @param {Mode} next */
-  select(next) {
-    if (!validMode(next) || mode === next) return;
-    mode = next;
-    cap = levels.length - 1;
-    slowFrames = 0;
-    changedAt = performance.now();
-    try {
-      localStorage.setItem(modeKey, mode);
-    } catch {}
-    publish();
   },
   /** @param {(settings: GraphicSettings) => void} receive */
   subscribe(receive) {

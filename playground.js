@@ -6,15 +6,7 @@ if (lab instanceof HTMLElement) {
   const particles = lab.querySelector("[data-lab-panel=particles]");
   const metalStatus = lab.querySelector("[data-metal-status]");
   const particleStatus = lab.querySelector("[data-particle-status]");
-  const qualityMenu = /** @type {HTMLDetailsElement} */ (
-    lab.querySelector(".lab-quality")
-  );
-  const qualityTrigger = qualityMenu.querySelector("summary");
-  const qualityValue = qualityMenu.querySelector("[data-quality-value]");
-  const qualityOptions = /** @type {NodeListOf<HTMLInputElement>} */ (
-    qualityMenu.querySelectorAll("input")
-  );
-  const qualityStatus = lab.querySelector("#lab-quality-status");
+  const metalControls = lab.querySelector("[data-metal-controls]");
   const tabs = [...lab.querySelectorAll("[data-experiment]")];
   const canvas = /** @type {HTMLCanvasElement} */ (
     particles.querySelector("canvas")
@@ -39,9 +31,6 @@ if (lab instanceof HTMLElement) {
     cursorX = 0,
     cursorY = 0;
   const palette = ["#f8eadd", "#ac9b91", "#ff8469"];
-  const labels = Object.fromEntries(
-    Array.from(qualityOptions, (option) => [option.value, option.getAttribute("aria-label")]),
-  );
   function render() {
     if (!ctx || !visible || document.hidden || active !== "particles") return;
     const dpr = Math.min(devicePixelRatio, current.dpr);
@@ -113,7 +102,7 @@ if (lab instanceof HTMLElement) {
       import("./sculpture.js")
         .then(({ mountSculpture }) => {
           if (!okay) return;
-          sculpture = mountSculpture(metal);
+          sculpture = mountSculpture(metal, refresh);
           metalFailed = !sculpture;
         })
         .catch(() => {
@@ -126,12 +115,15 @@ if (lab instanceof HTMLElement) {
     }
     sculpture?.setQuality(current);
     sculpture?.setActive(metalActive);
-    metalStatus.toggleAttribute("hidden", current.webgl && !metalFailed);
-    metalStatus.textContent = metalFailed
-      ? "WebGL недоступен. Можно посмотреть форму и переключиться на частицы."
-      : "Сейчас показана статичная форма. Для вращения выберите сбалансированное качество или выше.";
-    for (const button of metal.querySelectorAll("button"))
-      button.disabled = !current.webgl || metalFailed;
+    const metalReady = Boolean(sculpture?.available && current.webgl);
+    metalControls.toggleAttribute("hidden", !metalReady);
+    metalStatus.toggleAttribute(
+      "hidden",
+      current.webgl && !metalFailed && (!sculpture || metalReady),
+    );
+    metalStatus.textContent = current.motion
+      ? "На этом устройстве доступно изображение формы."
+      : "Изображение формы в режиме уменьшенного движения.";
     if (!canRun || active !== "particles") return;
     ctx ||= canvas.getContext("2d");
     if (!ctx) {
@@ -144,39 +136,6 @@ if (lab instanceof HTMLElement) {
   }
   for (const control of lab.querySelectorAll("[data-lab-controls]"))
     control.removeAttribute("hidden");
-  for (const option of qualityOptions) {
-    option.addEventListener("change", () => {
-      if (!option.checked) return;
-      graphicsQuality.select(
-        /** @type {Parameters<typeof graphicsQuality.select>[0]} */ (
-          option.value
-        ),
-      );
-    });
-  }
-  qualityMenu.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && qualityMenu.open) {
-      event.stopPropagation();
-      qualityMenu.open = false;
-      qualityTrigger.focus();
-    }
-  });
-  function closeOnOutside(event) {
-    if (
-      qualityMenu.open &&
-      event.target instanceof Node &&
-      !qualityMenu.contains(event.target)
-    )
-      qualityMenu.open = false;
-  }
-  document.addEventListener("pointerdown", closeOnOutside);
-  qualityMenu.addEventListener("focusout", (event) => {
-    if (
-      event.relatedTarget instanceof Node &&
-      !qualityMenu.contains(event.relatedTarget)
-    )
-      qualityMenu.open = false;
-  });
   for (const tab of tabs)
     tab.addEventListener("click", () => {
       active = tab.getAttribute("data-experiment");
@@ -218,12 +177,6 @@ if (lab instanceof HTMLElement) {
   resize.observe(canvas);
   const unsubscribe = graphicsQuality.subscribe((settings) => {
     current = settings;
-    const chosen = graphicsQuality.mode;
-    qualityValue.textContent =
-      chosen === "reduced" ? "Меньше движения" : labels[chosen];
-    for (const option of qualityOptions)
-      option.checked = option.value === chosen;
-    qualityStatus.textContent = "Активное качество · " + labels[current.level];
     pause.toggleAttribute("hidden", !current.motion);
     refresh();
   });
@@ -235,7 +188,6 @@ if (lab instanceof HTMLElement) {
     observer.disconnect();
     resize.disconnect();
     document.removeEventListener("visibilitychange", refresh);
-    document.removeEventListener("pointerdown", closeOnOutside);
     cancelAnimationFrame(raf);
     sculpture?.dispose();
   });

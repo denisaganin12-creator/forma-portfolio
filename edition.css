@@ -2,8 +2,9 @@
 :root {
   --accent: #f0a380;
   --cover-ink: #f6f1e9;
+  --mast-height: 70px;
 }
-.mast-in { min-height: 70px; }
+.mast-in { min-height: var(--mast-height); }
 .mast .brand, .menu-top .brand { letter-spacing: -.075em; }
 .mast .brand { font-size: 2.15rem; }
 .nav-contact { gap: .9rem; }
@@ -16,7 +17,8 @@
 .offer-inner {
   isolation: isolate;
   position: relative;
-  min-height: clamp(590px, 77svh, 810px);
+  min-height: calc(100vh - var(--mast-height));
+  min-height: calc(100svh - var(--mast-height));
   display: grid;
   align-content: center;
   align-items: start;
@@ -109,7 +111,12 @@
 }
 .practice-proof strong { font:600 1.8rem/1 "Barlow Condensed",var(--sans); }
 .practice-proof small { font-size:.8rem; }
-.process { contain-intrinsic-size: auto 690px; }
+@media (min-width: 1000px) {
+  .process { contain-intrinsic-size: auto 1460px; }
+}
+.steps li { padding-block: clamp(1.3rem, 1.8vw, 2rem); }
+.steps li::before { top: clamp(1.65rem, 2.25vw, 2.4rem); }
+.steps::before { inset-block-start: clamp(1.65rem, 2.25vw, 2.4rem); }
 footer .foot {
   display:grid; grid-template-columns: 1fr auto; align-items:end;
   padding-block: clamp(2.5rem,5vw,5rem) 2rem; row-gap: 1rem;
@@ -119,16 +126,26 @@ footer .foot {
 @media (min-width:701px) and (max-width:1000px) {
   .offer h1 { font-size:clamp(4.8rem,11.1vw,7.25rem); }
   .offer .hero-scene { right:-9%; width:66%; top:43%; }
-  .offer-inner { min-height:565px; }
   .offer-aside { max-width:32ch; }
 }
+@media (min-width:701px) and (max-height:840px) {
+  .offer-inner {
+    padding-block: clamp(29px, 5.25svh, 45px) clamp(49px, 6.8svh, 60px);
+  }
+  .offer h1 {
+    font-size: clamp(4.5rem, min(11vw, 18.5svh), 12.5rem);
+  }
+  .offer .hero-scene {
+    width: min(63.5%, 1100px, calc((100svh - var(--mast-height) - 42px) * 1.5));
+  }
+}
 @media (max-width:700px) {
-  .mast-in { min-height:60px; }
+  :root { --mast-height: 60px; }
   .mast .brand { font-size:1.9rem; }
   .nav-toggle { border-radius:50%; }
   .offer-inner {
     display:flex; flex-direction:column; align-items:stretch;
-    min-height:auto; padding-block: 35px 2.25rem;
+    padding-block: 35px 2.25rem;
   }
   .offer h1 { font-size:clamp(3.45rem,18.3vw,7.45rem); margin-top:.14em; }
   .offer h1 em { font-size:.735em; white-space:nowrap; }
@@ -144,7 +161,7 @@ footer .foot {
   .offer-aside p { font-size:.96rem; }
   .offer-actions { margin-top:1.1rem; gap:.5rem 1.15rem; }
   .art-caption { position:static; order:0; align-self:center; font-size:.69rem; gap:.35rem; margin-top:-.6rem; }
-  .offer-aside { order:1; }
+  .offer-aside { order:1; flex:1; }
   .offer-contact { gap: .75rem; padding-inline: 1rem; }
   .offer-actions a { font-size:.81rem; }
   .light-switch { padding-inline-start:.35rem; }

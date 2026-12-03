@@ -103,15 +103,11 @@ function mesh(segments, sides) {
   return { vertices, indices };
 }
 
-export function mountSculpture(container) {
+export function mountSculpture(container, onUnavailable) {
   const canvas = container.querySelector("canvas");
-  const button = container.querySelector("[data-lab-pause]");
+  const turn = container.querySelector(".lab-turn");
   const swatches = [...container.querySelectorAll("button[data-alloy]")];
-  const turns = [...container.querySelectorAll("button[data-rotate]")];
-  if (
-    !(canvas instanceof HTMLCanvasElement) ||
-    !(button instanceof HTMLButtonElement)
-  )
+  if (!(canvas instanceof HTMLCanvasElement) || !(turn instanceof HTMLInputElement))
     return null;
   let gl;
   try {
@@ -173,20 +169,10 @@ export function mountSculpture(container) {
   let settings = graphicsQuality.current;
   let count = 0;
   let active = false;
-  let phase = 0;
-  let yaw = 0;
-  let pitch = 0;
-  let targetYaw = 0;
-  let targetPitch = 0;
-  let last = 0;
   let raf = 0;
-  let paused = false;
   let lost = false;
   let alloy = 0;
-  let pointerId = -1;
-  let dragX = 0;
-  let dragYaw = 0;
-  let offsetYaw = 0;
+  let drag = null;
 
   function upload() {
     const { vertices, indices } = mesh(settings.segments, settings.sides);
@@ -213,9 +199,9 @@ export function mountSculpture(container) {
       (Math.min(w, h) / w) * 0.421,
       (Math.min(w, h) / h) * 0.421,
     );
-    const x = -0.3 + pitch + 0.09 * Math.sin(phase * 0.65);
-    const y = 0.23 + yaw + phase * 0.28 + offsetYaw;
-    const z = -0.38 + 0.1 * Math.sin(phase * 0.37);
+    const x = -0.3;
+    const y = 0.23 + turn.valueAsNumber * Math.PI / 180;
+    const z = -0.38;
     const cx = Math.cos(x),
       sx = Math.sin(x);
     const cy = Math.cos(y),
@@ -237,38 +223,15 @@ export function mountSculpture(container) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
     container.classList.add("lab-rendered");
+    turn.hidden = false;
   }
 
-  function frame(time) {
-    raf = 0;
-    if (!active || document.hidden || !settings.webgl || paused || lost) return;
-    const expected = 1000 / settings.fps;
-    const duration = last ? time - last : 0;
-    if (!last || duration >= expected - 1.8) {
-      last = time;
-      phase += Math.min(duration, 64) * 0.0004;
-      yaw += (targetYaw - yaw) * 0.11;
-      pitch += (targetPitch - pitch) * 0.11;
+  function queuePaint() {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
       paint();
-      raf = requestAnimationFrame(frame);
-      if (duration) graphicsQuality.reportFrame(duration, expected);
-    } else {
-      raf = requestAnimationFrame(frame);
-    }
-  }
-
-  function refresh() {
-    cancelAnimationFrame(raf);
-    raf = last = 0;
-    button.setAttribute("aria-pressed", String(paused));
-    if (!active || document.hidden || !settings.webgl || lost) return;
-    paint();
-    if (!paused && settings.motion) raf = requestAnimationFrame(frame);
-  }
-
-  function rotate(amount) {
-    offsetYaw += amount;
-    paint();
+    });
   }
 
   for (const swatch of swatches) {
@@ -283,76 +246,55 @@ export function mountSculpture(container) {
       options,
     );
   }
-  for (const turn of turns)
-    turn.addEventListener(
-      "click",
-      () => rotate(Number(turn.getAttribute("data-rotate")) * 0.23),
-      options,
-    );
-  button.addEventListener(
-    "click",
-    () => {
-      paused = !paused;
-      refresh();
-    },
-    options,
-  );
-
-  canvas.addEventListener(
-    "pointermove",
-    (event) => {
-      if (!active || !settings.webgl) return;
-      if (pointerId === event.pointerId) {
-        offsetYaw = dragYaw + (event.clientX - dragX) * 0.013;
-        if (paused) paint();
-      } else if (event.pointerType === "mouse" && !paused) {
-        const box = canvas.getBoundingClientRect();
-        targetYaw = ((event.clientX - box.left) / box.width - 0.5) * 0.54;
-        targetPitch = ((event.clientY - box.top) / box.height - 0.5) * 0.3;
-      }
-    },
-    options,
-  );
-  canvas.addEventListener(
-    "pointerleave",
-    () => {
-      targetYaw = targetPitch = 0;
-    },
-    options,
-  );
+  turn.addEventListener("input", queuePaint, options);
   canvas.addEventListener(
     "pointerdown",
     (event) => {
-      if (!active || !settings.webgl || !event.isPrimary || event.button > 0)
+      if (!active || !settings.webgl || lost || !event.isPrimary || event.button > 0)
         return;
-      pointerId = event.pointerId;
-      dragX = event.clientX;
-      dragYaw = offsetYaw;
+      drag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startAngle: turn.valueAsNumber,
+        moved: false,
+      };
       canvas.setPointerCapture(event.pointerId);
     },
     options,
   );
   canvas.addEventListener(
-    "lostpointercapture",
-    () => {
-      pointerId = -1;
+    "pointermove",
+    (event) => {
+      if (drag?.pointerId !== event.pointerId) return;
+      const distance = event.clientX - drag.startX;
+      if (!drag.moved && Math.abs(distance) < 5) return;
+      drag.moved = true;
+      turn.valueAsNumber = drag.startAngle + distance * 0.75;
+      queuePaint();
     },
     options,
   );
+  canvas.addEventListener(
+    "pointerup",
+    (event) => {
+      if (drag?.pointerId !== event.pointerId || drag.moved) return;
+      const box = canvas.getBoundingClientRect();
+      const direction = (event.clientX - box.left) / box.width - 0.5;
+      if (Math.abs(direction) < 0.1) return;
+      turn.valueAsNumber += 15 * Math.sign(direction);
+      queuePaint();
+    },
+    options,
+  );
+  canvas.addEventListener("lostpointercapture", () => { drag = null; }, options);
   canvas.addEventListener(
     "webglcontextlost",
     () => {
       lost = true;
       cancelAnimationFrame(raf);
+      turn.hidden = true;
       container.classList.remove("lab-rendered");
-      const fallback = container.querySelector("[data-metal-status]");
-      if (fallback instanceof HTMLElement) {
-        fallback.textContent =
-          "3D-сцена остановилась. Доступно изображение формы.";
-        fallback.hidden = false;
-      }
-      for (const item of [button, ...turns, ...swatches])
-        if (item instanceof HTMLButtonElement) item.disabled = true;
+      onUnavailable();
     },
     options,
   );
@@ -361,18 +303,25 @@ export function mountSculpture(container) {
   resize.observe(canvas);
 
   return {
+    get available() {
+      return !lost;
+    },
     /** @param {typeof graphicsQuality.current} next */
     setQuality(next) {
+      if (settings === next) return;
       if (settings.segments !== next.segments || settings.sides !== next.sides)
         count = 0;
       settings = next;
-      if (!settings.webgl) container.classList.remove("lab-rendered");
-      refresh();
+      if (!settings.webgl) {
+        turn.hidden = true;
+        container.classList.remove("lab-rendered");
+      }
+      paint();
     },
     setActive(next) {
       if (active === next) return;
       active = next;
-      refresh();
+      paint();
     },
     dispose() {
       cancelAnimationFrame(raf);
