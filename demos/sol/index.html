@@ -1,18 +1,24 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SÓL · Ресторан</title><meta name="description" content="Сайт сезонного бистро с меню, фотографиями зала и выбором даты и времени визита.">
+<title>SÓL · Ресторан</title><meta name="description" content="Гость может заглянуть в зал, составить меню ужина и узнать сумму ещё до визита.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="SÓL · Ресторан"><meta property="og:description" content="Сайт сезонного бистро с меню, фотографиями зала и выбором даты и времени визита.">
+<meta property="og:title" content="SÓL · Ресторан"><meta property="og:description" content="Гость может заглянуть в зал, составить меню ужина и узнать сумму ещё до визита.">
 <meta property="og:image" content="https://denisaganin12-creator.github.io/forma-portfolio/assets/demos/sol/room.webp">
 <link rel="canonical" href="https://denisaganin12-creator.github.io/forma-portfolio/sites/sol/"><meta property="og:url" content="https://denisaganin12-creator.github.io/forma-portfolio/sites/sol/">
 
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="/forma-portfolio/assets/demos/sol/icon.png" type="image/png"><link rel="stylesheet" href="/forma-portfolio/assets/fonts/fonts.css?v=be838703cdd6"><link rel="stylesheet" href="/forma-portfolio/assets/projects/fonts.css?v=be838703cdd6"><link rel="stylesheet" href="/forma-portfolio/projects.css?v=be838703cdd6">
-</head><body class="demo-page demo-sol"><a class="skip" href="#content">К содержанию</a><link rel="stylesheet" href="/forma-portfolio/assets/demos/sol/style.css?v=be838703cdd6">
+<link rel="icon" href="/forma-portfolio/assets/demos/sol/icon.png" type="image/png"><link rel="stylesheet" href="/forma-portfolio/assets/fonts/fonts.css?v=af7fb9281439"><link rel="stylesheet" href="/forma-portfolio/assets/projects/fonts.css?v=af7fb9281439"><link rel="stylesheet" href="/forma-portfolio/projects.css?v=af7fb9281439">
+</head><body class="demo-page demo-sol"><a class="skip" href="#content">К содержанию</a><link rel="stylesheet" href="/forma-portfolio/assets/demos/sol/style.css?v=af7fb9281439">
 <div class="bistro">
   <header class="bistro-header">
-    <a class="bistro-brand" href="#content" aria-label="SÓL, главная">SÓL<span aria-hidden="true">.</span></a>
+    <a class="bistro-brand" href="#content" aria-label="SÓL, главная"><svg class="bistro-sun" viewBox="0 0 110 76" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+  <path fill="currentColor" d="M31 51a24 24 0 0 1 48 0Q69 55 58 50T31 51Z"/>
+  <path d="M7 52q11-6 23-1t24-1q10-4 21 1t27-1M17 62q6-4 18 0t20-1q8-5 21 0t18 0M31 71q7 4 20-1t28 0"/>
+  <g class="bistro-rays">
+    <path transform="rotate(-78 55 51)" d="M55 21V3"/><path transform="rotate(-65 55 51)" d="M55 21V12"/><path transform="rotate(-52 55 51)" d="M55 21V3"/><path transform="rotate(-39 55 51)" d="M55 21V12"/><path transform="rotate(-26 55 51)" d="M55 21V3"/><path transform="rotate(-13 55 51)" d="M55 21V12"/><path transform="rotate(0 55 51)" d="M55 21V3"/><path transform="rotate(13 55 51)" d="M55 21V12"/><path transform="rotate(26 55 51)" d="M55 21V3"/><path transform="rotate(39 55 51)" d="M55 21V12"/><path transform="rotate(52 55 51)" d="M55 21V3"/><path transform="rotate(65 55 51)" d="M55 21V12"/><path transform="rotate(78 55 51)" d="M55 21V3"/>
+  </g>
+</svg></a>
     <nav aria-label="Навигация бистро">
       <a href="#menu">Меню</a>
       <a href="#kitchen">О бистро</a>
@@ -21,35 +27,26 @@
   </header>
   <main id="content">
     <section class="bistro-hero" aria-labelledby="sol-title">
-      <div class="bistro-cover">
-        <p class="bistro-label">Сезонное бистро</p>
-        <h1 id="sol-title">SÓL<span aria-hidden="true">.</span></h1>
-        <p class="bistro-lead">Соль, солнце<br>и немного пасты.</p>
-        <a class="bistro-action bistro-action-light" href="#menu">Меню сезона <span aria-hidden="true">↘</span></a>
-      </div>
       <figure class="bistro-hero-photo">
         <img src="/forma-portfolio/assets/demos/sol/room.webp" width="1440" height="960" alt="Солнечный зал бистро с терракотовой плиткой и деревянными столиками" fetchpriority="high">
       </figure>
+      <div class="bistro-cover">
+        <h1 id="sol-title" aria-label="SÓL"><span>S</span><span>Ó</span><span>L</span></h1>
+        <p class="bistro-lead">Средиземноморское бистро</p>
+      </div>
+      <div class="bistro-edge">
+        <p>Среда — воскресенье<br>12:00–23:00</p>
+        <a class="bistro-down" href="#menu">Меню сезона
+          <svg aria-hidden="true" viewBox="0 0 18 37" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 1v33m-7-8 7 9 7-9"/></svg>
+        </a>
+      </div>
     </section>
     <section class="bistro-menu" id="menu" aria-labelledby="sol-menu-title">
       <div class="bistro-section-intro">
         <p class="bistro-label">На кухне SÓL</p>
-        <h2 id="sol-menu-title">Меню сезона</h2>
-        <p>Печём фокаччу с розмарином, готовим пасту с базиликом и подаём к эспрессо шарик ванильного мороженого.</p>
+        <h2 id="sol-menu-title">Меню <br>сезона</h2>
+        <p>Сначала фокачча и сладкие томаты на всех. Потом паста с песто. А к эспрессо — что-нибудь лимонное.</p>
         <a href="#reservation" class="bistro-text-link">Выбрать стол <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="bistro-menu-sheet"><div class="bistro-filters" role="group" aria-label="Раздел меню" hidden><button type="button" aria-pressed="true" data-sol-filter="all">Всё меню</button><button type="button" aria-pressed="false" data-sol-filter="small">К столу</button><button type="button" aria-pressed="false" data-sol-filter="hot">Горячее</button><button type="button" aria-pressed="false" data-sol-filter="sweet">Десерты</button></div><section class="bistro-menu-group" data-sol-course="small" aria-labelledby="sol-course-small"><h3 id="sol-course-small">К столу</h3><dl><div class="bistro-dish"><dt>Фокачча с розмарином</dt><dd class="bistro-dish-price">420 ₽</dd><dd class="bistro-dish-copy">Оливковое масло первого отжима и морская соль</dd></div><div class="bistro-dish"><dt>Томаты и страчателла</dt><dd class="bistro-dish-price">890 ₽</dd><dd class="bistro-dish-copy">Спелые томаты, молодой сыр и базилик</dd></div><div class="bistro-dish"><dt>Печёный перец</dt><dd class="bistro-dish-price">650 ₽</dd><dd class="bistro-dish-copy">Перец с анчоусами, чесноком и зеленью</dd></div></dl></section><section class="bistro-menu-group" data-sol-course="hot" aria-labelledby="sol-course-hot"><h3 id="sol-course-hot">Горячее</h3><dl><div class="bistro-dish"><dt>Фарфалле с песто</dt><dd class="bistro-dish-price">980 ₽</dd><dd class="bistro-dish-copy">Базилик, выдержанный сыр и сладкие томаты</dd></div><div class="bistro-dish"><dt>Ризотто с горохом</dt><dd class="bistro-dish-price">940 ₽</dd><dd class="bistro-dish-copy">Зелёный горошек, мята и лимонная цедра</dd></div><div class="bistro-dish"><dt>Дорада с печёным лимоном</dt><dd class="bistro-dish-price">1 490 ₽</dd><dd class="bistro-dish-copy">Рыба с сезонной зеленью и оливковым маслом</dd></div></dl></section><section class="bistro-menu-group" data-sol-course="sweet" aria-labelledby="sol-course-sweet"><h3 id="sol-course-sweet">Десерты</h3><dl><div class="bistro-dish"><dt>Лимонный тарт</dt><dd class="bistro-dish-price">520 ₽</dd><dd class="bistro-dish-copy">Песочное тесто, лимонный крем и меренга</dd></div><div class="bistro-dish"><dt>Панна-котта с абрикосом</dt><dd class="bistro-dish-price">560 ₽</dd><dd class="bistro-dish-copy">Сливки, печёный абрикос и миндаль</dd></div><div class="bistro-dish"><dt>Аффогато</dt><dd class="bistro-dish-price">470 ₽</dd><dd class="bistro-dish-copy">Ванильное мороженое и двойной эспрессо</dd></div></dl></section></div>
-    </section>
-    <section class="bistro-story" id="kitchen" aria-labelledby="sol-story-title">
-      <div class="bistro-story-copy">
-        <h2 id="sol-story-title">Хороший повод<br>сесть за стол.</h2>
-        <p>В SÓL любят длинные обеды. Пока на кухне варят пасту, разломите горячую фокаччу и соберите ею сок спелых томатов с оливковым маслом.</p>
-        <p>Закуски подаём на общий стол. Оставьте место для лимонного тарта и чашки эспрессо.</p>
-      </div>
-      <figure class="bistro-story-photo"><img src="/forma-portfolio/assets/projects/sol-photo.webp" width="1500" height="1001" alt="Фарфалле с базиликовым песто, зеленью и томатами" loading="lazy" decoding="async"></figure>
-    </section>
-    <section class="bistro-reserve" id="reservation" aria-labelledby="sol-reserve-title">
-      <div class="bistro-section-intro">
         <svg class="bistro-setting" viewBox="0 0 206 104" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="145" cy="42" r="33" fill="#dda05e" stroke="none"/>
           <path d="M6 90q94-3 191 0m-137 7q51 2 113-1"/>
@@ -58,14 +55,50 @@
             <path fill="currentColor" d="M21 29q15-4 34-1-1 18-16 19-16 0-18-18Z"/>
             <path d="M23 14q-1 3-1 9"/>
           </g>
-          <path fill="#efe1cc" d="M64 60q60-6 123 0c-13 17-30 24-62 24-29 0-47-6-61-24Z"/>
+          <path fill="var(--sol-paper)" d="M64 60q60-6 123 0c-13 17-30 24-62 24-29 0-47-6-61-24Z"/>
           <path d="M65 60q55 7 120 0m-85 23 1 4q24 2 49 0l1-4"/>
-          <path fill="#efe1cc" d="M94 61C82 41 119 24 132 44c5 8-3 14-11 18m2-1c16-25 44-27 45-1"/>
+          <path fill="var(--sol-paper)" d="M94 61C82 41 119 24 132 44c5 8-3 14-11 18m2-1c16-25 44-27 45-1"/>
           <path d="M105 44c-5 0-10 7-8 11m29-15q-10-18-30-19m5 2q-11-10-30-6c13 10 20 10 30 6Zm11 4q-5-12-21-19c3 8 9 14 21 19ZM142 48q9-14 29-18m-13 4q7-16 25-15c-7 9-14 13-25 15Z"/>
         </svg>
-        <h2 id="sol-reserve-title">Столик в SÓL</h2>
-        <p class="bistro-hours">Со среды по воскресенье, 12:00–23:00</p>
+      </div>
+      <div class="bistro-sheet-wrap">
+        <div class="bistro-menu-sheet"><div class="bistro-filters" role="group" aria-label="Раздел меню" hidden><button type="button" aria-pressed="true" data-sol-filter="all">Всё меню</button><button type="button" aria-pressed="false" data-sol-filter="small">К столу</button><button type="button" aria-pressed="false" data-sol-filter="hot">Горячее</button><button type="button" aria-pressed="false" data-sol-filter="sweet">Десерты</button></div><p class="bistro-hint" hidden>Добавляйте блюда в своё меню знаком «+».</p><section class="bistro-menu-group" data-sol-course="small" aria-labelledby="sol-course-small"><h3 id="sol-course-small">К столу</h3><dl><div class="bistro-dish"><dt>Фокачча с розмарином</dt><dd class="bistro-dish-price">420 ₽</dd><dd class="bistro-dish-copy">Оливковое масло первого отжима и морская соль</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Фокачча с розмарином" data-sol-price="420" aria-pressed="false" aria-label="В моё меню — Фокачча с розмарином" hidden></button></dd></div><div class="bistro-dish"><dt>Томаты и страчателла</dt><dd class="bistro-dish-price">890 ₽</dd><dd class="bistro-dish-copy">Спелые томаты, молодой сыр и базилик</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Томаты и страчателла" data-sol-price="890" aria-pressed="false" aria-label="В моё меню — Томаты и страчателла" hidden></button></dd></div><div class="bistro-dish"><dt>Печёный перец</dt><dd class="bistro-dish-price">650 ₽</dd><dd class="bistro-dish-copy">Перец с анчоусами, чесноком и зеленью</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Печёный перец" data-sol-price="650" aria-pressed="false" aria-label="В моё меню — Печёный перец" hidden></button></dd></div></dl></section><section class="bistro-menu-group" data-sol-course="hot" aria-labelledby="sol-course-hot"><h3 id="sol-course-hot">Горячее</h3><dl><div class="bistro-dish"><dt>Фарфалле с песто</dt><dd class="bistro-dish-price">980 ₽</dd><dd class="bistro-dish-copy">Базилик, выдержанный сыр и сладкие томаты</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Фарфалле с песто" data-sol-price="980" aria-pressed="false" aria-label="В моё меню — Фарфалле с песто" hidden></button></dd></div><div class="bistro-dish"><dt>Ризотто с горохом</dt><dd class="bistro-dish-price">940 ₽</dd><dd class="bistro-dish-copy">Зелёный горошек, мята и лимонная цедра</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Ризотто с горохом" data-sol-price="940" aria-pressed="false" aria-label="В моё меню — Ризотто с горохом" hidden></button></dd></div><div class="bistro-dish"><dt>Дорада с печёным лимоном</dt><dd class="bistro-dish-price">1 490 ₽</dd><dd class="bistro-dish-copy">Рыба с сезонной зеленью и оливковым маслом</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Дорада с печёным лимоном" data-sol-price="1490" aria-pressed="false" aria-label="В моё меню — Дорада с печёным лимоном" hidden></button></dd></div></dl></section><section class="bistro-menu-group" data-sol-course="sweet" aria-labelledby="sol-course-sweet"><h3 id="sol-course-sweet">Десерты</h3><dl><div class="bistro-dish"><dt>Лимонный тарт</dt><dd class="bistro-dish-price">520 ₽</dd><dd class="bistro-dish-copy">Песочное тесто, лимонный крем и меренга</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Лимонный тарт" data-sol-price="520" aria-pressed="false" aria-label="В моё меню — Лимонный тарт" hidden></button></dd></div><div class="bistro-dish"><dt>Панна-котта с абрикосом</dt><dd class="bistro-dish-price">560 ₽</dd><dd class="bistro-dish-copy">Сливки, печёный абрикос и миндаль</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Панна-котта с абрикосом" data-sol-price="560" aria-pressed="false" aria-label="В моё меню — Панна-котта с абрикосом" hidden></button></dd></div><div class="bistro-dish"><dt>Аффогато</dt><dd class="bistro-dish-price">470 ₽</dd><dd class="bistro-dish-copy">Ванильное мороженое и двойной эспрессо</dd><dd class="bistro-dot"><button type="button" data-sol-pick="Аффогато" data-sol-price="470" aria-pressed="false" aria-label="В моё меню — Аффогато" hidden></button></dd></div></dl></section></div>
+        <div class="bistro-selection" data-sol-selection hidden>
+          <span data-sol-count role="status"></span>
+          <a href="#reservation">К выбору стола <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="bistro-story" id="kitchen" aria-labelledby="sol-story-title">
+      <div class="bistro-story-copy">
+        <svg class="bistro-sun" viewBox="0 0 110 76" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+  <path fill="currentColor" d="M31 51a24 24 0 0 1 48 0Q69 55 58 50T31 51Z"/>
+  <path d="M7 52q11-6 23-1t24-1q10-4 21 1t27-1M17 62q6-4 18 0t20-1q8-5 21 0t18 0M31 71q7 4 20-1t28 0"/>
+  <g class="bistro-rays">
+    <path transform="rotate(-78 55 51)" d="M55 21V3"/><path transform="rotate(-65 55 51)" d="M55 21V12"/><path transform="rotate(-52 55 51)" d="M55 21V3"/><path transform="rotate(-39 55 51)" d="M55 21V12"/><path transform="rotate(-26 55 51)" d="M55 21V3"/><path transform="rotate(-13 55 51)" d="M55 21V12"/><path transform="rotate(0 55 51)" d="M55 21V3"/><path transform="rotate(13 55 51)" d="M55 21V12"/><path transform="rotate(26 55 51)" d="M55 21V3"/><path transform="rotate(39 55 51)" d="M55 21V12"/><path transform="rotate(52 55 51)" d="M55 21V3"/><path transform="rotate(65 55 51)" d="M55 21V12"/><path transform="rotate(78 55 51)" d="M55 21V3"/>
+  </g>
+</svg>
+        <h2 id="sol-story-title">Не спешите<br> уходить</h2>
+        <p>В SÓL любят длинные обеды. Пока на кухне варят пасту, разломите горячую фокаччу и соберите ею сок спелых томатов с оливковым маслом.</p>
+        <p>Солнце ещё на скатерти. Самое время попросить вторую чашку кофе.</p>
+        <a href="#reservation" class="bistro-text-link">Зайти на обед <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="bistro-story-photo">
+        <img src="/forma-portfolio/assets/projects/sol-photo.webp" width="1500" height="1001" alt="Фарфалле с базиликовым песто, зеленью и томатами" loading="lazy" decoding="async">
+        <figcaption>Фарфалле с песто</figcaption>
+      </figure>
+    </section>
+    <section class="bistro-reserve" id="reservation" aria-labelledby="sol-reserve-title">
+      <div class="bistro-section-intro">
+        <p class="bistro-label">План визита</p>
+        <h2 id="sol-reserve-title">Столик <br>в SÓL</h2>
+        <p class="bistro-hours">Ср — Вс &nbsp; 12:00–23:00</p>
         <p>Выберите день и время для компании до шести гостей. Расписание открыто на две недели.</p>
+        <details class="bistro-picks" data-sol-picks hidden>
+          <summary>Ваше меню <span data-sol-total></span></summary>
+          <ul data-sol-list></ul>
+          <a class="bistro-text-link" href="#menu">Изменить выбор <span aria-hidden="true">↑</span></a>
+        </details>
       </div>
       <form class="bistro-form" data-sol-reserve hidden>
         <fieldset class="bistro-options bistro-date-options">
@@ -95,16 +128,17 @@
         </div>
         <div class="bistro-receipt" data-sol-receipt role="status" hidden>
           <strong data-sol-summary></strong>
-          <p>Это пример записи. Столик не забронирован.</p>
+          <p>План можно сохранить. Столик не забронирован.</p>
+          <button class="bistro-text-link" data-sol-save type="button">Скачать план визита <span aria-hidden="true">↓</span></button>
         </div>
       </form>
       <noscript><p>Чтобы выбрать дату и время, включите JavaScript.</p></noscript>
     </section>
   </main>
   <footer class="bistro-footer">
-    <a class="bistro-brand" href="#content" aria-label="SÓL, к началу">SÓL<span aria-hidden="true">.</span></a>
-    <span>Сезонное бистро</span>
+    <a class="bistro-brand" href="#content" aria-label="SÓL, к началу">SÓL</a>
+    <a href="#content">Наверх <span aria-hidden="true">↑</span></a>
     <a href="/forma-portfolio/projects/sol/">К кейсу <span aria-hidden="true">↗</span></a>
   </footer>
 </div>
-<script type="module" src="/forma-portfolio/assets/demos/sol/reservations.js?v=be838703cdd6"></script></body></html>
+<script type="module" src="/forma-portfolio/assets/demos/sol/reservations.js?v=af7fb9281439"></script></body></html>

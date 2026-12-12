@@ -2,8 +2,7 @@ import { graphicsQuality } from "./graphics-quality.js";
 
 // An elliptical section twisting along a bent periodic ring. The flutes are
 // geometry, so highlights and the silhouette move together as the ring turns.
-function cast() {
-  const sections = 840, sides = 56;
+function cast(sections = 840, sides = 56) {
   const points = new Float32Array(sections * sides * 3);
   const data = new Float32Array(sections * sides * 7);
   const triangles = new Uint16Array(sections * sides * 6);
@@ -97,7 +96,7 @@ export function mountHero(scene) {
   const canvas = document.createElement("canvas");
   canvas.className = "hero-live";
   const gl = canvas.getContext("webgl", {antialias:true, alpha:true, powerPreference:"low-power"});
-  if (!gl) return;
+  if (!gl) return mountContours(scene);
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
     const shader = gl.createShader(Number(type));
@@ -109,10 +108,10 @@ export function mountHero(scene) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
     gl.deleteProgram(program);
-    return;
+    return mountContours(scene);
   }
   gl.useProgram(program);
-  const mesh = cast();
+  const mesh = graphicsQuality.current.level === "low" ? cast(480, 28) : cast();
   const buffer = gl.createBuffer(), indices = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   gl.bufferData(gl.ARRAY_BUFFER,mesh.data,gl.STATIC_DRAW);
@@ -129,13 +128,12 @@ export function mountHero(scene) {
   gl.enable(gl.DEPTH_TEST);
   const angle = gl.getUniformLocation(program,"angle"), fit = gl.getUniformLocation(program,"fit");
   const hero = scene.closest(".offer");
-  const pause = hero.querySelector(".art-toggle");
   let settings = graphicsQuality.current;
-  let frame = 0, visible = true, lost = false, paused = false;
+  let frame = 0, visible = true, lost = false;
   let time = 0, last = 0, px = 0, py = 0, tx = 0, ty = 0;
   scene.append(canvas);
   function resize() {
-    const scale = Math.min(devicePixelRatio, settings.dpr, 1350/Math.max(scene.clientWidth,scene.clientHeight,1));
+    const scale = Math.min(devicePixelRatio, settings.dpr, (settings.level === "low" ? 720 : 1350)/Math.max(scene.clientWidth,scene.clientHeight,1));
     const w = Math.max(1,Math.round(scene.clientWidth*scale)), h = Math.max(1,Math.round(scene.clientHeight*scale));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
@@ -165,23 +163,16 @@ export function mountHero(scene) {
   function sync() {
     cancelAnimationFrame(frame);
     last = 0;
-    const enabled = settings.webgl && settings.motion && !lost;
+    const enabled = settings.motion && !lost;
     canvas.hidden = !enabled;
-    scene.classList.toggle("art-running",enabled);
-    pause.hidden = !enabled;
+    if (!lost) scene.classList.toggle("art-running",enabled);
     if (!enabled || !visible || document.hidden) return;
     resize();
     render();
-    if (!paused) frame = requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
   }
-  pause.addEventListener("click",()=>{
-    paused = !paused;
-    pause.setAttribute("aria-label", paused ? "Включить вращение" : "Остановить вращение");
-    pause.classList.toggle("stopped",paused);
-    sync();
-  });
   hero.addEventListener("pointermove",event=>{
-    if (paused || !visible || event.pointerType === "touch") return;
+    if (!visible || event.pointerType === "touch") return;
     const box = hero.getBoundingClientRect();
     tx = (event.clientX / box.width - .55)*.65;
     ty = ((event.clientY-box.top) / box.height - .5)*.55;
@@ -192,7 +183,7 @@ export function mountHero(scene) {
   const sizes = new ResizeObserver(sync);
   sizes.observe(scene);
   document.addEventListener("visibilitychange",sync);
-  canvas.addEventListener("webglcontextlost",()=>{lost=true;sync();});
+  canvas.addEventListener("webglcontextlost",()=>{lost=true;sync();mountContours(scene);});
   const off = graphicsQuality.subscribe(next=>{settings=next;sync();});
   window.addEventListener("pagehide", event=>{
     if (event.persisted) return;
@@ -204,4 +195,59 @@ export function mountHero(scene) {
     gl.deleteBuffer(indices);
     gl.deleteProgram(program);
   });
+}
+
+// When GPU rendering is unavailable, draw cross-sections of the same 3D form.
+function mountContours(scene) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  canvas.className = "hero-live";
+  canvas.width = canvas.height = 800;
+  scene.append(canvas);
+  const sections = 144, sides = 32;
+  const { data } = cast(sections, sides);
+  const { cos, sin } = Math;
+  let frame = 0, last = 0, time = 0, visible = false;
+  const ink = ctx.createLinearGradient(160,120,540,640);
+  ink.addColorStop(0,"#e2ebff");
+  ink.addColorStop(.55,"#ffe5c7");
+  ink.addColorStop(1,"#ff631d");
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 1.65;
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (now-last < 40) return;
+    time += last ? Math.min(80,now-last)/1000 : 0;
+    last = now;
+    const a = .8 + .15*sin(time*.44), b = -.32 + .23*sin(time*.57), c = -.4 + time*.185;
+    const ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b), cc = cos(c), sc = sin(c);
+    ctx.clearRect(0,0,800,800);
+    ctx.beginPath();
+    for (let i=0; i<sections; i++) {
+      for (let j=0; j<sides; j++) {
+        const k = (i*sides+j)*7;
+        const u = data[k]*cc - data[k+1]*sc, v = data[k]*sc + data[k+1]*cc;
+        const y = v*ca - data[k+2]*sa, z = v*sa + data[k+2]*ca;
+        const x = u*cb - z*sb, fit = 204 / (1-.065*(u*sb+z*cb));
+        const px = 400 + (x*.936-y*.352)*fit, py = 400 - (y*.936+x*.352)*fit;
+        if (j) ctx.lineTo(px,py);
+        else ctx.moveTo(px,py);
+      }
+      ctx.closePath();
+    }
+    ctx.stroke();
+    scene.classList.add("art-running");
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    canvas.hidden = !graphicsQuality.current.motion;
+    if (canvas.hidden) scene.classList.remove("art-running");
+    else if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
+  observer.observe(scene);
+  graphicsQuality.subscribe(sync);
+  document.addEventListener("visibilitychange", sync);
 }

@@ -41,15 +41,15 @@
   filter:brightness(.74);
 }
 .gallery-sign {font:600 clamp(5rem,10vw,12.5rem)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.065em;color:#fff6e9}
-#gallery-sol .gallery-sign::after {content:".";color:#f5b25f}
-#gallery-obliq .gallery-sign {font:700 clamp(5rem,8vw,10rem)/1 "Barlow Condensed",var(--sans);letter-spacing:-.035em}
+#gallery-sol .gallery-sign {font-weight:500;color:#fff4dd;letter-spacing:-.045em}
+#gallery-obliq .gallery-sign {width:66%;color:#f4f3ee}
 #gallery-phase {grid-column:1/-1}
 #gallery-phase .work-gallery-frame {aspect-ratio:2.9;justify-items:start;padding-left:7%}
 #gallery-phase .gallery-ground {filter:none;object-position:74% 50%}
-#gallery-phase .gallery-sign {font:700 clamp(6rem,12vw,14rem)/1 "Barlow Condensed",var(--sans);letter-spacing:-.035em}
+#gallery-phase .gallery-sign {font:700 clamp(4rem,7.4vw,10rem)/1 "Barlow Condensed",var(--sans);letter-spacing:-.017em;display:flex;align-items:center;gap:.16em}
 #gallery-orne .gallery-sign {font-size:clamp(3rem,6.3vw,8rem);letter-spacing:.16em;padding-left:.16em}
-#gallery-sfera .gallery-ground {object-position:62% 50%}
-#gallery-sfera .gallery-sign {font-size:clamp(4rem,8.2vw,10rem);letter-spacing:-.045em;font-weight:500}
+#gallery-sfera .gallery-ground {object-position:65% 50%}
+#gallery-sfera .gallery-sign {display:flex;gap:.16em;align-items:center;font:540 clamp(3.4rem,6.6vw,9rem)/1 var(--sans);letter-spacing:-.08em;color:#f9f9ef}
 .work-gallery-caption {display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;align-items:center;justify-content:space-between;padding-top:1rem}
 .work-gallery-name {display:flex;align-items:baseline;gap:.15rem 1rem;flex-wrap:wrap;font-size:clamp(1.22rem,1.75vw,2rem);line-height:1.2;font-weight:540;letter-spacing:-.035em}
 .work-gallery-name span {font:420 .9rem/1.4 var(--sans);letter-spacing:0;color:var(--muted)}
@@ -72,7 +72,7 @@
   .work-gallery-head p {font-size:.82rem}
   .work-gallery-frame {aspect-ratio:1.25}
   #gallery-phase .work-gallery-frame {aspect-ratio:1.25;align-items:end;padding:0 0 4% 6%}
-  #gallery-phase .gallery-sign {font-size:clamp(3rem,15vw,6rem)}
+  #gallery-phase .gallery-sign {font-size:clamp(2.7rem,12vw,6rem)}
   #gallery-phase .gallery-ground {object-position:79% 50%}
   .work-gallery-caption {padding-top:.85rem;column-gap:.6rem}
 }
@@ -90,4 +90,16 @@
     .work-gallery-link:hover .gallery-sign {transform:scale(.94)}
     .work-gallery-open:hover i {transform:translate(3px,-3px)}
   }
+}
+
+#gallery-obliq .gallery-sign svg{display:block;width:100%}
+#gallery-sfera .sf-bloom{width:1.05em}
+#gallery-phase .px-wave{height:.93em;width:.98em;display:flex;align-items:center;justify-content:space-between;color:#dbff52;padding-top:.07em}
+#gallery-phase .px-wave i{width:3.7%;background:currentColor}
+#gallery-orne .gallery-sign{font-weight:500}
+@media(prefers-reduced-motion:no-preference) {
+  #gallery-phase .work-gallery-link:is(:hover,:focus-visible) i{animation:plate-wave .7s ease-in-out infinite alternate}
+  #gallery-sfera .sf-bloom{transition:transform 1.6s cubic-bezier(.2,.65,.12,1)}
+  #gallery-sfera .work-gallery-link:is(:hover,:focus-visible) .sf-bloom{transform:rotate(100deg)}
+  @keyframes plate-wave{to{transform:scaleY(.32)}}
 }

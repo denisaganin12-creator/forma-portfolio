@@ -96,10 +96,10 @@ input:focus-visible {
 }
 .case-page {
   --case-bg: #090909;
-  --case-ink: #f2ece4;
-  --case-muted: #b4aea1;
-  --case-line: #39352f;
-  --case-ember: #ff753e;
+  --case-ink: #f7f7f5;
+  --case-muted: #b1b1b1;
+  --case-line: #303030;
+  --case-ember: #ff6327;
   --case-width: min(calc(100% - var(--gutter) * 2), 96.25rem);
   background: var(--case-bg);
   color: var(--case-ink);
@@ -175,6 +175,19 @@ input:focus-visible {
     sans-serif;
   letter-spacing: -0.07em;
 }
+.case-nav .forma-logo::before {
+  content:"";
+  display:inline-block;
+  width:.83em;
+  height:.78em;
+  margin-right:.23em;
+  background:var(--case-ember);
+  transform:skew(-23deg);
+  clip-path:polygon(0 0,100% 0,100% 26%,28% 26%,28% 38%,84% 38%,84% 63%,28% 63%,28% 100%,0 100%);
+}
+@media(max-width:480px){
+  .case-nav .forma-logo{font-size:clamp(1.24rem,6vw,1.7rem)}
+}
 .forma-logo span {
   color: var(--case-ember);
 }
@@ -211,9 +224,7 @@ input:focus-visible {
 .case-intro h1 {
   margin: 0.19em 0 -0.16em -0.04em;
   font:
-    520 clamp(3.35rem, 6.65vw, 7.55rem) / 0.87 "Cormorant Garamond",
-    Georgia,
-    serif;
+    540 clamp(2.6rem, 5.15vw, 6.4rem) / 1.03 Inter, sans-serif;
   letter-spacing: -0.057em;
   text-wrap: balance;
 }
@@ -226,7 +237,7 @@ input:focus-visible {
   line-height: 1.53;
   letter-spacing: -0.025em;
   padding-bottom: 0.2em;
-  color: #d7d0c7;
+  color: #c9c9c9;
   text-wrap: pretty;
 }
 .case-live-preview {
@@ -522,7 +533,7 @@ input:focus-visible {
     padding-block: 2.2rem 1.7rem;
   }
   .case-intro h1 {
-    font-size: clamp(3.45rem, 10.8vw, 5.15rem);
+    font-size: clamp(2rem, 9.6vw, 4.75rem);
     text-wrap: pretty;
   }
   .case-summary {
@@ -1328,3 +1339,5 @@ input:focus-visible {
     justify-self: end;
   }
 }
+
+.skip:not(:focus){clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap;padding:0}

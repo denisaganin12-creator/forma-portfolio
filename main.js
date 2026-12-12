@@ -111,9 +111,9 @@ const scene = document.querySelector(".hero-scene");
 if (scene instanceof HTMLElement) {
   let started = false;
   function activate() {
-    if (started || !graphicsQuality.current.webgl || !graphicsQuality.current.motion) return;
+    if (started || !graphicsQuality.current.motion) return;
     started = true;
-    import("./hero-graphics.js").then(({ mountHero }) => mountHero(scene)).catch(() => {
+    import("./hero-graphics.js" + new URL(import.meta.url).search).then(({ mountHero }) => mountHero(scene)).catch(() => {
       scene.classList.remove("art-running");
     });
   }

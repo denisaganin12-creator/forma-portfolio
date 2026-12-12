@@ -21,11 +21,11 @@
   <link rel="icon" href="/forma-portfolio/assets/mark.png" type="image/png">
   <link rel="preload" href="/forma-portfolio/assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/forma-portfolio/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/forma-portfolio/home.css?v=be838703cdd6">
-  <script type="module" src="/forma-portfolio/main.js?v=be838703cdd6"></script>
-  <script type="module" src="/forma-portfolio/contact-client.js?v=be838703cdd6"></script>
-  <script type="module" src="/forma-portfolio/playground.js?v=be838703cdd6"></script>
-  <script type="module" src="/forma-portfolio/configurator.js?v=be838703cdd6"></script>
+  <link rel="stylesheet" href="/forma-portfolio/home.css?v=af7fb9281439">
+  <script type="module" src="/forma-portfolio/main.js?v=af7fb9281439"></script>
+  <script type="module" src="/forma-portfolio/contact-client.js?v=af7fb9281439"></script>
+  <script type="module" src="/forma-portfolio/playground.js?v=af7fb9281439"></script>
+  <script type="module" src="/forma-portfolio/configurator.js?v=af7fb9281439"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержимому</a>
@@ -74,16 +74,13 @@
           </span>
           Смотреть работы <span aria-hidden="true">↓</span>
         </a>
-        <button class="art-toggle" type="button" aria-label="Остановить вращение" hidden>
-          <span aria-hidden="true">Орбита</span><i aria-hidden="true"></i>
-        </button>
       </div>
     </div>
   </section>
   <section class="work-gallery wrap" id="projects" aria-labelledby="gallery-title">
     <header class="work-gallery-head">
       <h2 id="gallery-title">Избранные работы<sup>05</sup></h2>
-      <p>Концепты с работающими интерфейсами</p>
+      <p>Пять концептов. Каждый сайт можно открыть.</p>
     </header>
     <div class="gallery-plates"><article class="work-gallery-story reveal" id="gallery-sol" data-project="sol">
     <a class="work-gallery-link" href="/forma-portfolio/sites/sol/" aria-label="Открыть сайт SÓL">
@@ -103,7 +100,12 @@
     <a class="work-gallery-link" href="/forma-portfolio/sites/obliq/" aria-label="Открыть сайт OBLIQ">
       <div class="work-gallery-frame">
         <img class="gallery-ground" src="/forma-portfolio/assets/demos/obliq/pavilion.webp" alt="" loading="lazy" decoding="async">
-        <span class="gallery-sign" aria-hidden="true">OBLIQ</span>
+        <span class="gallery-sign" aria-hidden="true"><svg viewBox="0 0 918 220" fill="currentColor" fill-rule="evenodd" preserveAspectRatio="none" aria-hidden="true">
+              <path id="obq-o" d="M111 0a110 110 0 1 0 0 220 110 110 0 1 0 0-220M111 32a78 78 0 1 0 0 156 78 78 0 1 0 0-156"/>
+              <path d="M239 4H345Q412 4 412 59Q412 95 380 105Q422 115 422 155Q422 216 350 216H239ZM273 34V92H344Q378 92 378 63Q378 34 344 34ZM273 122V186H350Q388 186 388 154Q388 122 350 122Z"/>
+              <path d="M441 4H475V185H592V216H441ZM612 4H646V216H612Z"/>
+              <use href="#obq-o" x="665"/><path d="M774 128H817L916 216H870Z"/>
+            </svg></span>
       </div>
     </a>
     <div class="work-gallery-caption">
@@ -114,10 +116,10 @@
       </div>
     </div>
   </article><article class="work-gallery-story reveal" id="gallery-phase" data-project="phase">
-    <a class="work-gallery-link" href="/forma-portfolio/sites/phase/" aria-label="Открыть сайт PHASE">
+    <a class="work-gallery-link" href="/forma-portfolio/sites/phase/" aria-label="Открыть сайт PHASE 01">
       <div class="work-gallery-frame">
         <img class="gallery-ground" src="/forma-portfolio/assets/projects/phase-studio.webp" alt="" loading="lazy" decoding="async">
-        <span class="gallery-sign" aria-hidden="true">PHASE</span>
+        <span class="gallery-sign" aria-hidden="true">PHASE <span aria-hidden="true" class="px-wave"><i style="height:12%;animation-delay:-0.00s"></i><i style="height:42%;animation-delay:-0.05s"></i><i style="height:56%;animation-delay:-0.09s"></i><i style="height:52%;animation-delay:-0.14s"></i><i style="height:40%;animation-delay:-0.18s"></i><i style="height:32%;animation-delay:-0.23s"></i><i style="height:32%;animation-delay:-0.28s"></i><i style="height:29%;animation-delay:-0.32s"></i><i style="height:12%;animation-delay:-0.37s"></i><i style="height:42%;animation-delay:-0.41s"></i><i style="height:71%;animation-delay:-0.46s"></i><i style="height:84%;animation-delay:-0.51s"></i><i style="height:74%;animation-delay:-0.55s"></i><i style="height:51%;animation-delay:-0.60s"></i><i style="height:31%;animation-delay:-0.64s"></i><i style="height:20%;animation-delay:-0.69s"></i></span> 01</span>
       </div>
     </a>
     <div class="work-gallery-caption">
@@ -144,8 +146,9 @@
   </article><article class="work-gallery-story reveal" id="gallery-sfera" data-project="sfera">
     <a class="work-gallery-link" href="/forma-portfolio/sites/sfera/" aria-label="Открыть сайт SFERA">
       <div class="work-gallery-frame">
-        <img class="gallery-ground" src="/forma-portfolio/assets/demos/sfera/editorial.webp" alt="" loading="lazy" decoding="async">
-        <span class="gallery-sign" aria-hidden="true">SFERA</span>
+        <img class="gallery-ground" src="/forma-portfolio/assets/demos/sfera/training.webp" alt="" loading="lazy" decoding="async">
+        <span class="gallery-sign" aria-hidden="true"><svg class="sf-bloom" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <ellipse rx="94" ry="40" transform="rotate(0)"/><ellipse rx="94" ry="40" transform="rotate(15)"/><ellipse rx="94" ry="40" transform="rotate(30)"/><ellipse rx="94" ry="40" transform="rotate(45)"/><ellipse rx="94" ry="40" transform="rotate(60)"/><ellipse rx="94" ry="40" transform="rotate(75)"/><ellipse rx="94" ry="40" transform="rotate(90)"/><ellipse rx="94" ry="40" transform="rotate(105)"/><ellipse rx="94" ry="40" transform="rotate(120)"/><ellipse rx="94" ry="40" transform="rotate(135)"/><ellipse rx="94" ry="40" transform="rotate(150)"/><ellipse rx="94" ry="40" transform="rotate(165)"/></svg>sfera</span>
       </div>
     </a>
     <div class="work-gallery-caption">

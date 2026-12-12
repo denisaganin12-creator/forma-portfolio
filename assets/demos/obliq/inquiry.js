@@ -48,3 +48,15 @@ if (form instanceof HTMLFormElement) {
   }
 }
 
+
+const guide = document.querySelector("[data-obq-guide]");
+for (const slider of document.querySelectorAll(".obq-slider")) {
+  const showSplit = () => {
+    slider.parentElement.style.setProperty("--split", slider.value + "%");
+    slider.setAttribute("aria-valuetext", slider.value + "% чертежа");
+  };
+  slider.hidden = false;
+  if (guide) guide.hidden = false;
+  slider.addEventListener("input", showSplit);
+  showSplit();
+}

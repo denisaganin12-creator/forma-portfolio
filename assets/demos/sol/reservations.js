@@ -141,3 +141,51 @@ if (form instanceof HTMLFormElement) {
     form.hidden = false;
   }
 }
+
+const dishChoices = Array.from(document.querySelectorAll("[data-sol-pick]"));
+const selection = document.querySelector("[data-sol-selection]");
+const menuDetails = document.querySelector("[data-sol-picks]");
+const price = new Intl.NumberFormat("ru-RU", {style:"currency", currency:"RUB", maximumFractionDigits:0});
+const selected = new Set();
+
+function updateMenu() {
+  const list = document.querySelector("[data-sol-list]");
+  let sum = 0;
+  list.replaceChildren();
+  for (const choice of selected) {
+    const amount = Number(choice.dataset.solPrice);
+    sum += amount;
+    const item = document.createElement("li");
+    item.textContent = choice.dataset.solPick + " · " + price.format(amount);
+    list.append(item);
+  }
+  selection.hidden = menuDetails.hidden = selected.size === 0;
+  document.querySelector("[data-sol-count]").textContent = "Выбрано " + selected.size + " · " + price.format(sum);
+  document.querySelector("[data-sol-total]").textContent = price.format(sum);
+}
+
+document.querySelector(".bistro-hint").hidden = false;
+for (const choice of dishChoices) {
+  choice.hidden = false;
+  choice.addEventListener("click", () => {
+    if (selected.has(choice)) selected.delete(choice);
+    else selected.add(choice);
+    choice.setAttribute("aria-pressed", String(selected.has(choice)));
+    updateMenu();
+  });
+}
+
+document.querySelector("[data-sol-save]").addEventListener("click", () => {
+  const lines = ["SÓL · План визита", document.querySelector("[data-sol-summary]").textContent, ""];
+  if (selected.size > 0) {
+    for (const dish of document.querySelectorAll("[data-sol-list] li")) lines.push(dish.textContent);
+    lines.push("Итого " + document.querySelector("[data-sol-total]").textContent, "");
+  }
+  lines.push("План для личного пользования. Столик не забронирован.");
+  const file = new Blob(["\uFEFF", lines.join("\r\n")], {type:"text/plain;charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "sol-plan.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+});
