@@ -12,8 +12,9 @@ if (filters instanceof HTMLElement) {
 
 const form = document.querySelector("[data-sol-reserve]");
 if (form instanceof HTMLFormElement) {
-  const day = form.querySelector("#sol-date");
-  const guests = form.querySelector("#sol-guests");
+  const days = form.querySelector("[data-sol-days]");
+  const monthLabel = form.querySelector("[data-sol-month]");
+  const summary = form.querySelector("[data-sol-summary]");
   const times = form.querySelector("[data-sol-times]");
   const message = form.querySelector("[data-sol-unavailable]");
   const receipt = form.querySelector("[data-sol-receipt]");
@@ -21,78 +22,122 @@ if (form instanceof HTMLFormElement) {
   const slots = ["12:00", "13:30", "15:00", "17:30", "19:00", "20:30"];
 
   if (
-    day instanceof HTMLInputElement && guests instanceof HTMLSelectElement &&
-    times instanceof HTMLElement && message instanceof HTMLElement &&
-    receipt instanceof HTMLElement && submit instanceof HTMLButtonElement
+    days instanceof HTMLElement && times instanceof HTMLElement &&
+    summary instanceof HTMLElement && monthLabel instanceof HTMLElement &&
+    message instanceof HTMLElement && receipt instanceof HTMLElement &&
+    submit instanceof HTMLButtonElement
   ) {
     const display = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+    const shortDay = new Intl.DateTimeFormat("ru-RU", { weekday: "short" });
+    const shortMonth = new Intl.DateTimeFormat("ru-RU", { month: "short" });
     const dateKey = (date) => [
       date.getFullYear(),
       String(date.getMonth() + 1).padStart(2, "0"),
       String(date.getDate()).padStart(2, "0"),
     ].join("-");
+    const offeredDays = new Map();
+
     function available(date) {
-      if ([1, 2].includes(date.getDay())) return [];
+      if (!date || [1, 2].includes(date.getDay())) return [];
       const now = new Date();
+      if (dateKey(date) < dateKey(now)) return [];
       return slots.filter(time =>
         dateKey(date) !== dateKey(now) ||
         new Date(dateKey(date) + "T" + time + ":00").getTime() > now.getTime(),
       );
     }
-    function render() {
-      const wasSelected = form.querySelector('input[name="time"]:checked')?.getAttribute("value");
-      const date = new Date(day.value + "T12:00:00");
-      const valid = day.checkValidity();
-      const offered = valid ? available(date) : [];
-      times.replaceChildren();
-      for (const [index, time] of offered.entries()) {
-        const label = document.createElement("label");
-        label.className = "bistro-slot";
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = "time";
-        input.value = time;
-        input.checked = time === wasSelected || (!offered.includes(wasSelected) && index === 0);
-        input.required = true;
-        const text = document.createElement("span");
-        text.textContent = time;
-        label.append(input, text);
-        times.append(label);
-      }
-      message.hidden = offered.length > 0;
-      message.textContent = offered.length > 0 ? "" : valid ?
-        "На этот день свободного времени нет. Выберите другую дату." :
-        "Выберите дату в ближайшие две недели.";
-      submit.disabled = offered.length === 0;
-      receipt.hidden = true;
+
+    function option(group, value, caption, checked) {
+      const label = document.createElement("label");
+      label.className = "bistro-option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = group;
+      input.value = value;
+      input.checked = checked;
+      input.required = true;
+      const text = document.createElement("span");
+      text.textContent = caption;
+      label.append(input, text);
+      return { label, input, text };
     }
 
-    const now = new Date();
-    day.min = dateKey(now);
-    const latest = new Date(now);
-    latest.setDate(latest.getDate() + 14);
-    day.max = dateKey(latest);
-    const first = new Date(now);
-    while (!available(first).length) first.setDate(first.getDate() + 1);
-    day.value = dateKey(first);
-    day.addEventListener("change", render);
-    form.addEventListener("change", () => { receipt.hidden = true; });
+    function renderDates() {
+      const selected = new FormData(form).get("date");
+      offeredDays.clear();
+      const now = new Date();
+      // Two weeks of service, starting tomorrow after the last seating.
+      for (let offset = 0; offset <= 14 && offeredDays.size < 10; offset++) {
+        const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12);
+        if (available(date).length) offeredDays.set(dateKey(date), date);
+      }
+      const active = offeredDays.has(selected) ? selected : offeredDays.keys().next().value;
+      const range = Array.from(offeredDays.values());
+      const first = range[0];
+      const last = range[range.length - 1];
+      const acrossMonths = first.getMonth() !== last.getMonth();
+      const monthFormat = new Intl.DateTimeFormat("ru-RU", { month: "long" });
+      monthLabel.textContent = acrossMonths
+        ? monthFormat.format(first) + " — " + monthFormat.format(last)
+        : monthFormat.format(first) + " " + first.getFullYear();
+      days.replaceChildren();
+      for (const [value, date] of offeredDays) {
+        const { label, input, text } = option("date", value, "", value === active);
+        input.setAttribute("aria-label", display.format(date));
+        const weekday = document.createElement("small");
+        weekday.textContent = shortDay.format(date);
+        const number = document.createElement("strong");
+        number.textContent = String(date.getDate());
+        const month = document.createElement("small");
+        month.textContent = shortMonth.format(date).replaceAll(".", "");
+        text.append(weekday, number);
+        if (acrossMonths) text.append(month);
+        days.append(label);
+      }
+    }
+
+    function renderTimes(previous) {
+      const date = offeredDays.get(new FormData(form).get("date"));
+      const offered = available(date);
+      const selected = offered.includes(previous) ? previous : offered[0];
+      times.replaceChildren();
+      for (const time of slots) {
+        const slot = option("time", time, time, time === selected);
+        slot.input.disabled = !offered.includes(time);
+        times.append(slot.label);
+      }
+      message.hidden = offered.length > 0;
+      message.textContent = offered.length ? "" : "На этот день свободного времени нет. Выберите другую дату.";
+      submit.disabled = offered.length === 0;
+    }
+
+    form.addEventListener("change", (event) => {
+      receipt.hidden = true;
+      message.hidden = true;
+      if (event.target instanceof HTMLInputElement && event.target.name === "date") {
+        renderTimes(new FormData(form).get("time"));
+      }
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const time = new FormData(form).get("time");
-      const date = new Date(day.value + "T12:00:00");
-      if (typeof time !== "string" || !day.checkValidity() || !available(date).includes(time)) {
-        render();
+      const fields = new FormData(form);
+      const date = offeredDays.get(fields.get("date"));
+      const time = fields.get("time");
+      if (!date || !available(date).includes(time)) {
+        renderDates();
+        renderTimes(time);
+        message.textContent = "Это время уже прошло. Проверьте новую дату и время.";
+        message.hidden = false;
+        days.querySelector("input:checked")?.focus();
         return;
       }
-      const party = guests.selectedOptions[0].textContent;
-      receipt.textContent = "Ваш выбор: " + display.format(date) + ", " + time + ", " + party +
-        ". Это пример записи для сайта SÓL. Столик не забронирован.";
+      const party = form.querySelector('input[name="guests"]:checked').getAttribute("aria-label");
       receipt.hidden = false;
-      receipt.focus();
+      summary.textContent = display.format(date) + " · " + time + " · " + party;
+      receipt.scrollIntoView({ block: "nearest" });
     });
-    render();
+    renderDates();
+    renderTimes(null);
     form.hidden = false;
   }
 }
-

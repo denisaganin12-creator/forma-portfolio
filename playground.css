@@ -17,10 +17,9 @@
   margin: 0.3em 0 0;
 }
 
-.lab-heading > p,
-.lab-notes > p,
-.lab-state,
-.lab-amplitude,
+.lab-heading > p, .lab-notes > p, .lab-state, .lab-amplitude {
+  color: var(--muted);
+}
 .lab-machine .lab-spin {
   padding-inline: 0;
   min-height: 44px;

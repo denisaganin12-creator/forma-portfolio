@@ -139,52 +139,21 @@
   cursor: inherit;
 }
 .brief-choice span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-block-size: 2.75rem;
-  padding: 0.45rem 0.84rem;
-  border: 1px solid var(--brief-rule);
-  border-radius: 100vw;
-  color: var(--brief-ink);
-  font-size: 0.92rem;
-  font-weight: 520;
-  line-height: 1.25;
-  pointer-events: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:.45rem 1rem;
+  border-radius:2rem;
+  background:var(--brief-surface);
+  font-size:.87rem;
+  font-weight:500;
+  line-height:1.25;
+  pointer-events:none;
+  transition:background-color .18s ease, color .18s ease;
 }
-.brief-choice span::before {
-  content: "";
-  flex: none;
-  width: 0.68rem;
-  height: 0.68rem;
-  border: 1px solid var(--brief-rule);
-  border-radius: 50%;
-  transition:
-    border-color 170ms ease,
-    background-color 170ms ease,
-    box-shadow 170ms ease;
-}
-.brief-choice:hover span,
-.brief-choice input:focus-visible + span {
-  border-color: var(--brief-ink);
-}
-.brief-choice input:focus-visible + span {
-  outline: 2px solid var(--brief-accent);
-  outline-offset: 2px;
-}
-.brief-choice input:checked + span {
-  border-color: var(--brief-accent);
-  background: var(--brief-selected);
-  color: #ffd2c6;
-}
-.brief-choice input:checked + span::before {
-  border-color: var(--brief-accent);
-  background: var(--brief-accent);
-  box-shadow: inset 0 0 0 2px var(--brief-selected);
-}
+.brief-choice:hover span { background:#333; }
+.brief-choice input:focus-visible + span { outline:2px solid var(--brief-accent); outline-offset:3px; }
+.brief-choice input:checked + span { background:var(--brief-selected); color:#111; }
 .brief-choice input:disabled {
   cursor: progress;
 }
@@ -355,16 +324,12 @@
 @media (prefers-reduced-motion: reduce) {
   .brief *,
   .brief *::before {
-    transition-duration: 0.001ms;
+    transition: none;
   }
 }
 @media (forced-colors: active) {
   .brief-choice input:checked + span {
     border: 2px solid Highlight;
-  }
-  .brief-choice input:checked + span::before {
-    background: Highlight;
-    forced-color-adjust: none;
   }
   .brief-field :is(input, textarea):focus {
     outline: 2px solid Highlight;

@@ -107,7 +107,8 @@
   min-inline-size: 0;
 }
 .config-options legend,
-.config-textfield > span {
+.config-textfield > span,
+.config-date > label {
   font-size: 0.84rem;
   font-weight: 550;
   margin-bottom: 0.57rem;
@@ -156,7 +157,7 @@
   text-underline-offset: 0.23em;
 }
 .config-choices input:focus-visible + span,
-.config-panel :is(button, textarea, input[type="date"]):focus-visible {
+.config-panel :is(button, textarea, input[name="date"]):focus-visible {
   outline: 2px solid var(--config-focus);
   outline-offset: 2px;
 }
@@ -176,17 +177,27 @@
   border: 0;
   border-radius: 0.7rem;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 .config-textfield textarea {
   resize: vertical;
 }
-.config-textfield input {
-  color-scheme: dark;
-  max-width: 15rem;
+.config-date input {
+  max-width: 14rem;
+  font-variant-numeric: tabular-nums;
 }
-.config-textfield textarea::placeholder {
+.config-date input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px #ffac92;
+}
+.config-date-hint {
+  margin-top: 0.45rem;
+  color: var(--muted, #b4aea1);
+  font-size: 0.84rem;
+  max-width: 35ch;
+}
+.config-date [data-config-date-error]:empty { display: none; }
+.config-textfield :is(textarea, input)::placeholder {
   color: #aca193;
   opacity: 1;
 }
@@ -206,7 +217,7 @@
 }
 .config-summary h4 {
   margin: 0 0 0.64rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .config-summary dl {
   display: grid;
@@ -278,6 +289,15 @@
   .config-progress {
     grid-template-columns: 1fr 1.22fr 0.88fr;
   }
+  .config-summary dl, .config-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .config-summary dl { row-gap: 0.12rem; }
+  .config-summary dt { font-size: .78rem; }
+  .config-summary dd:not(:last-child) { margin-bottom: .6rem; }
+  .config-date input { max-width: 100%; }
+  .config-actions { gap: .4rem; }
   .config-actions button {
     padding-inline: 0.62rem;
   }
@@ -316,7 +336,7 @@
     border: 1px solid ButtonText;
   }
   .config-choices input:focus-visible + span,
-  .config-panel :is(button, textarea, input[type="date"]):focus-visible {
+  .config-panel :is(button, textarea, input[name="date"]):focus-visible {
     outline-color: Highlight;
   }
 }

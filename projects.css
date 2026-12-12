@@ -62,6 +62,7 @@ dd {
   margin: 0;
 }
 p {
+  text-wrap: pretty;
   overflow-wrap: break-word;
 }
 a:focus-visible,
@@ -81,6 +82,7 @@ input:focus-visible {
   transform: translateY(-180%);
   z-index: 20;
 }
+.skip:not(:focus) { clip-path:inset(50%); }
 .skip:focus {
   transform: none;
 }
@@ -93,11 +95,11 @@ input:focus-visible {
   text-transform: uppercase;
 }
 .case-page {
-  --case-bg: #0c0c0b;
+  --case-bg: #090909;
   --case-ink: #f2ece4;
   --case-muted: #b4aea1;
   --case-line: #39352f;
-  --case-ember: #ff8a72;
+  --case-ember: #ff753e;
   --case-width: min(calc(100% - var(--gutter) * 2), 96.25rem);
   background: var(--case-bg);
   color: var(--case-ink);
@@ -155,6 +157,11 @@ input:focus-visible {
 }
 .case-nav nav a:last-child span {
   color: var(--case-ember);
+}
+@media (max-width: 450px) {
+  .case-nav { gap: .6rem; }
+  .case-nav nav { gap: .2rem .7rem; font-size: .78rem; }
+  .case-nav nav a { white-space: nowrap; }
 }
 .case-nav a:hover,
 .case-footer a:hover,

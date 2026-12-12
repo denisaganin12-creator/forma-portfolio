@@ -277,20 +277,36 @@
 .orne-cart-list { list-style: none; padding: 0; margin: 0; }
 .orne-cart-line {
   display: grid;
-  grid-template-columns: minmax(3.5rem, 23%) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(2.75rem, 21%) minmax(0, 1fr);
   align-items: start;
-  gap: 0.3rem 0.8rem;
+  gap: .4rem clamp(.55rem, 2.4vw, 1rem);
   padding: 0 0 0.85rem;
 }
 .orne-cart-line + .orne-cart-line { padding-top: 0.85rem; border-top: 1px solid var(--orne-line); }
 .orne-cart-line img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #e7dccf; }
 .orne-cart-line h3 { font: 600 1.43rem/1 var(--orne-serif); }
 .orne-line-price { margin-top: 0.14rem; font-size: 0.9rem; color: var(--orne-muted); }
-.orne-quantity { display: flex; align-items: center; gap: 0.15rem; }
-.orne-quantity button { min-width: 44px; padding: 0.3rem; }
+.orne-line-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .15rem .45rem;
+  margin-top: .45rem;
+}
+.orne-quantity {
+  display: flex;
+  align-items: center;
+  background: #f0e7dc;
+  border-radius: .3rem;
+}
+.orne-quantity button { min-width: 44px; padding: .3rem; }
+.orne-quantity button:first-child { border-radius: .3rem 0 0 .3rem; }
+.orne-quantity button:last-child { border-radius: 0 .3rem .3rem 0; }
 .orne-quantity button:hover:not(:disabled), .orne-close:hover { background: #e8dfd3; }
-.orne-quantity span { min-width: 1.05rem; text-align: center; font-variant-numeric: tabular-nums; }
-.orne .orne-remove { padding: 0; font-size: 0.87rem; }
+.orne .orne-quantity button:focus-visible { outline-offset: -3px; }
+.orne-quantity span { min-width: 1.25rem; text-align: center; font-variant-numeric: tabular-nums; }
+.orne .orne-remove { padding: 0; font-size: .87rem; color: var(--orne-muted); }
 .orne-cart-footer { border-top: 1px solid var(--orne-line); }
 .orne-total { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 1.3rem; }
 .orne-checkout { width: 100%; margin-top: 0.8rem; }
@@ -328,10 +344,14 @@
   .orne-categories { column-gap: 0.85rem; }
   .orne-grid { column-gap: 0.7rem; }
   .orne-piece-info { min-height: 6rem; }
+  .orne-categories { width:100%;justify-content:space-between; }
+  .orne-filters button { font-size:.91rem; }
   .orne-footer .orne-return { margin-inline-start: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .orne-hero-copy { animation:demo-type-in .75s cubic-bezier(.2,.78,.22,1) both; }
+  .orne-piece-detail[open] p, .orne-care details[open] p { animation:demo-type-in .2s ease-out both; }
   .orne-editorial img { animation: orne-uncover 0.65s ease-out both; }
   .demo-orne:not(.demo-embedded) .orne-cart[open] { animation: orne-slide 0.23s cubic-bezier(0.2, 0.75, 0.3, 1) both; }
   .orne-button, .orne-close, .orne-quantity button { transition: background-color 0.2s ease-out; }

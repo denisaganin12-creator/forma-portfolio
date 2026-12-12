@@ -1,194 +1,207 @@
 import { graphicsQuality } from "./graphics-quality.js";
 
-const vertex =
-  "attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
-const fragment = [
-  "precision mediump float;uniform sampler2D plate;uniform vec2 fit,focus,light;uniform float mixIn;varying vec2 uv;",
-  "void main(){vec2 d=uv-light;float glow=exp(-dot(d,d)*10.);",
-  "vec2 tex=uv*fit+focus+vec2(d.x,d.y*.55)*glow*mixIn*.065;",
-  "vec3 rgb=texture2D(plate,tex).rgb;",
-  "rgb+=rgb*glow*mixIn*.34+vec3(.10,.032,.008)*glow*mixIn*max(rgb.r-.045,0.);",
-  "gl_FragColor=vec4(rgb,1.);}",
-].join("");
+// An elliptical section twisting along a bent periodic ring. The flutes are
+// geometry, so highlights and the silhouette move together as the ring turns.
+function cast() {
+  const sections = 840, sides = 56;
+  const points = new Float32Array(sections * sides * 3);
+  const data = new Float32Array(sections * sides * 7);
+  const triangles = new Uint16Array(sections * sides * 6);
+  const index = (i, j) => ((i + sections) % sections) * sides + ((j + sides) % sides);
+  const { sin, cos, PI } = Math;
+  for (let i = 0; i < sections; i++) {
+    const u = i / sections * 2 * PI;
+    const roll = 1.5 * u + .18 * sin(3 * u) + .45;
+    const radius = 1.1 + .2 * cos(3 * u - .6);
+    const ridge = (1 - cos(u * 120)) / 2;
+    for (let j = 0; j < sides; j++) {
+      const v = (j / sides + i / sections * .5) * 2 * PI;
+      const a = (.59 - .022 * ridge) * cos(v);
+      const b = (.315 - .018 * ridge) * sin(v);
+      const r = radius + a * cos(roll) + b * sin(roll);
+      const n = index(i,j);
+      points.set([r * cos(u), r * sin(u), .47 * sin(3*u) - a * sin(roll) + b * cos(roll)],3*n);
+      data[7*n+6] = ridge;
+    }
+  }
+  for (let i = 0; i < sections; i++) {
+    for (let j = 0; j < sides; j++) {
+      const n = index(i,j);
+      const next = index(i+1,j), edge = index(i,j+1);
+      triangles.set([n, next, edge, next, index(i+1,j+1), edge],6*n);
+      const l = 3*index(i-1,j), r = 3*next;
+      const d = 3*index(i,j-1), t = 3*edge;
+      const x = points[r]-points[l], y = points[r+1]-points[l+1], z = points[r+2]-points[l+2];
+      const a = points[t]-points[d], b = points[t+1]-points[d+1], c = points[t+2]-points[d+2];
+      const nx = y*c-z*b, ny = z*a-x*c, nz = x*b-y*a;
+      const length = Math.hypot(nx,ny,nz);
+      data.set([points[3*n],points[3*n+1],points[3*n+2],nx/length,ny/length,nz/length],7*n);
+    }
+  }
+  return { data, triangles };
+}
 
-export function mountHero(scene, image) {
+const vertex = `
+attribute vec3 point, normal;
+attribute float flute;
+uniform vec3 angle;
+uniform vec2 fit;
+varying vec3 position, direction;
+varying float ridge;
+mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+vec3 rotate(vec3 p){
+  p.xy = turn(angle.z)*p.xy;
+  p.yz = turn(angle.x)*p.yz;
+  p.xz = turn(angle.y)*p.xz;
+  p.xy = turn(.36)*p.xy;
+  return p;
+}
+void main(){
+  position = rotate(point);
+  direction = rotate(normal);
+  ridge = flute;
+  gl_Position = vec4(position.xy*fit/(1.-.065*position.z), -.26*position.z, 1.);
+}`;
+
+const fragment = `
+precision highp float;
+varying vec3 position, direction;
+varying float ridge;
+float strip(float x, float w){return exp(-x*x/(w*w));}
+void main(){
+  vec3 n = normalize(direction);
+  vec3 eye = normalize(vec3(0.,0.,10.) - position);
+  vec3 r = reflect(-eye,n);
+  float fresnel = pow(1.-abs(dot(n,eye)), 3.);
+  float v = r.y+.31*r.x-.17*r.z+.1*position.x;
+  float cool = strip(v-.54,.21) + strip(v+.52,.085)*.72
+    + .88*strip(r.x+.82,.115)*smoothstep(-.2,.3,r.y);
+  float key = strip(v-.39,.047) + strip(v+.47,.016)
+    + .86*strip(r.x-.58-.24*r.y,.055);
+  float warmth = smoothstep(-.9,.16, -n.y-.38*position.y+.3*r.x);
+  float light = .45 + .55*smoothstep(-1.05,.7, position.z);
+  float band = smoothstep(-.55,.6, .38-position.y+.36*position.x- .68*n.y);
+  vec3 orange = vec3(1.,.255,.027);
+  vec3 silver = vec3(.88,.925,1.);
+  vec3 metal = mix(silver, orange, band);
+  vec3 color = vec3(.041,.036,.032) + metal*(.06+.1*n.y +.17*warmth);
+  color += metal*(cool*.9 + .44*fresnel);
+  color += orange*.84*strip(v+.2,.19)*warmth;
+  color += mix(vec3(1.),vec3(1.,.72,.38),band)*key*.94;
+  color *= light*(1.-.47*ridge);
+  color += .38*vec3(.95,.79,.68)*pow(fresnel,2.);
+  gl_FragColor = vec4(color,1.);
+}`;
+
+export function mountHero(scene) {
   const canvas = document.createElement("canvas");
   canvas.className = "hero-live";
-  const gl = canvas.getContext("webgl", {
-    antialias: false,
-    alpha: false,
-    depth: false,
-    powerPreference: "low-power",
-  });
+  const gl = canvas.getContext("webgl", {antialias:true, alpha:true, powerPreference:"low-power"});
   if (!gl) return;
   const program = gl.createProgram();
-  const shaders = [];
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ]) {
-    const shader = gl.createShader(/** @type {number} */ (type));
-    gl.shaderSource(shader, /** @type {string} */ (source));
+  for (const [type, source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
+    const shader = gl.createShader(Number(type));
+    gl.shaderSource(shader,String(source));
     gl.compileShader(shader);
-    shaders.push(shader);
-    gl.attachShader(program, shader);
+    gl.attachShader(program,shader);
+    gl.deleteShader(shader);
   }
   gl.linkProgram(program);
-  for (const shader of shaders) gl.deleteShader(shader);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
     gl.deleteProgram(program);
     return;
   }
   gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([-1, -1, 3, -1, -1, 3]),
-    gl.STATIC_DRAW,
-  );
-  const p = gl.getAttribLocation(program, "p");
-  gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-  gl.enableVertexAttribArray(p);
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  const fit = gl.getUniformLocation(program, "fit");
-  const focus = gl.getUniformLocation(program, "focus");
-  const light = gl.getUniformLocation(program, "light");
-  const mixIn = gl.getUniformLocation(program, "mixIn");
-  const picture = scene.querySelector("picture");
-  picture.append(canvas);
+  const mesh = cast();
+  const buffer = gl.createBuffer(), indices = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,mesh.data,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.triangles,gl.STATIC_DRAW);
+  const attribute = (name, size, offset) => {
+    const loc = gl.getAttribLocation(program,name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc,size,gl.FLOAT,false,28,offset);
+  };
+  attribute("point",3,0);
+  attribute("normal",3,12);
+  attribute("flute",1,24);
+  gl.enable(gl.DEPTH_TEST);
+  const angle = gl.getUniformLocation(program,"angle"), fit = gl.getUniformLocation(program,"fit");
   const hero = scene.closest(".offer");
-  const wide = matchMedia(
-    "(hover: hover) and (pointer: fine) and (min-width: 701px)",
-  );
+  const pause = hero.querySelector(".art-toggle");
   let settings = graphicsQuality.current;
-  let visible = true,
-    lost = false,
-    frame = 0,
-    last = 0,
-    uploaded = "";
-  let x = 0.72,
-    y = 0.54,
-    nextX = x,
-    nextY = y,
-    energy = 0,
-    targetEnergy = 0;
-  function paint() {
-    if (uploaded !== image.currentSrc) {
-      gl.texImage2D(
-        gl.TEXTURE_2D,
-        0,
-        gl.RGBA,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        image,
-      );
-      uploaded = image.currentSrc;
+  let frame = 0, visible = true, lost = false, paused = false;
+  let time = 0, last = 0, px = 0, py = 0, tx = 0, ty = 0;
+  scene.append(canvas);
+  function resize() {
+    const scale = Math.min(devicePixelRatio, settings.dpr, 1350/Math.max(scene.clientWidth,scene.clientHeight,1));
+    const w = Math.max(1,Math.round(scene.clientWidth*scale)), h = Math.max(1,Math.round(scene.clientHeight*scale));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0,0,w,h);
+      gl.uniform2f(fit,.51*Math.min(1,h/w),.51*Math.min(1,w/h));
     }
-    const dpr = Math.min(settings.dpr, devicePixelRatio, 1.45);
-    const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    const height = Math.max(1, Math.round(canvas.clientHeight * dpr));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-      gl.viewport(0, 0, width, height);
-    }
-    const ratio = width / height / (image.naturalWidth / image.naturalHeight);
-    const fitX = Math.min(ratio, 1),
-      fitY = Math.min(1 / ratio, 1);
-    gl.uniform2f(fit, fitX, fitY);
-    gl.uniform2f(focus, (1 - fitX) * 0.5, (1 - fitY) * 0.5);
-    gl.uniform2f(light, x, y);
-    gl.uniform1f(mixIn, energy);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  const enabled = () =>
-    visible &&
-    !lost &&
-    !document.hidden &&
-    wide.matches &&
-    settings.webgl &&
-    image.naturalWidth > 0;
-  function tick(time) {
+  function render() {
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform3f(angle,.8 + .15*Math.sin(time*.44) + py, -.32 + .23*Math.sin(time*.57) + px, -.4 + time*.185);
+    gl.drawElements(gl.TRIANGLES,mesh.triangles.length,gl.UNSIGNED_SHORT,0);
+  }
+  function tick(now) {
     frame = 0;
-    if (!enabled()) return;
-    const expected = 1000 / settings.fps;
-    if (last && time - last < expected - 2) {
-      frame = requestAnimationFrame(tick);
-      return;
+    const interval = 1000/Math.min(settings.fps,45);
+    if (!last || now-last >= interval-2) {
+      const elapsed = last ? now-last : 0;
+      last = now;
+      time += Math.min(64,elapsed)/1000;
+      px += (tx-px)*.095;
+      py += (ty-py)*.095;
+      render();
     }
-    if (last) graphicsQuality.reportFrame(time - last, expected);
-    last = time;
-    x += (nextX - x) * 0.18;
-    y += (nextY - y) * 0.18;
-    energy += (targetEnergy - energy) * 0.18;
-    paint();
-    if (
-      Math.abs(nextX - x) +
-        Math.abs(nextY - y) +
-        Math.abs(targetEnergy - energy) >
-      0.005
-    )
-      frame = requestAnimationFrame(tick);
-    else last = 0;
+    frame = requestAnimationFrame(tick);
   }
   function sync() {
-    canvas.hidden = !enabled();
     cancelAnimationFrame(frame);
-    frame = 0;
     last = 0;
-    if (!canvas.hidden) paint();
+    const enabled = settings.webgl && settings.motion && !lost;
+    canvas.hidden = !enabled;
+    scene.classList.toggle("art-running",enabled);
+    pause.hidden = !enabled;
+    if (!enabled || !visible || document.hidden) return;
+    resize();
+    render();
+    if (!paused) frame = requestAnimationFrame(tick);
   }
-  hero.addEventListener("pointermove", (event) => {
-    if (
-      !(event instanceof PointerEvent) ||
-      event.pointerType !== "mouse" ||
-      !enabled()
-    )
-      return;
-    const rect = canvas.getBoundingClientRect();
-    nextX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    nextY = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / rect.height));
-    targetEnergy = 1;
-    if (!frame) frame = requestAnimationFrame(tick);
-  });
-  hero.addEventListener("pointerleave", () => {
-    targetEnergy = 0;
-    if (enabled() && !frame) frame = requestAnimationFrame(tick);
-  });
-  const observer = new IntersectionObserver(([item]) => {
-    visible = item.isIntersecting;
+  pause.addEventListener("click",()=>{
+    paused = !paused;
+    pause.setAttribute("aria-label", paused ? "Включить вращение" : "Остановить вращение");
+    pause.classList.toggle("stopped",paused);
     sync();
   });
-  observer.observe(hero);
-  const resize = new ResizeObserver(sync);
-  resize.observe(scene);
-  image.addEventListener("load", sync);
-  document.addEventListener("visibilitychange", sync);
-  wide.addEventListener("change", sync);
-  const unsubscribe = graphicsQuality.subscribe((next) => {
-    settings = next;
-    sync();
+  hero.addEventListener("pointermove",event=>{
+    if (paused || !visible || event.pointerType === "touch") return;
+    const box = hero.getBoundingClientRect();
+    tx = (event.clientX / box.width - .55)*.65;
+    ty = ((event.clientY-box.top) / box.height - .5)*.55;
   });
-  canvas.addEventListener("webglcontextlost", (event) => {
-    event.preventDefault();
-    lost = true;
-    sync();
-  });
-  window.addEventListener("pagehide", (event) => {
+  hero.addEventListener("pointerleave",()=>{tx=ty=0;});
+  const observer = new IntersectionObserver(([item])=>{visible=item.isIntersecting;sync();});
+  observer.observe(scene);
+  const sizes = new ResizeObserver(sync);
+  sizes.observe(scene);
+  document.addEventListener("visibilitychange",sync);
+  canvas.addEventListener("webglcontextlost",()=>{lost=true;sync();});
+  const off = graphicsQuality.subscribe(next=>{settings=next;sync();});
+  window.addEventListener("pagehide", event=>{
     if (event.persisted) return;
-    unsubscribe();
+    off();
     observer.disconnect();
-    resize.disconnect();
+    sizes.disconnect();
     cancelAnimationFrame(frame);
-    gl.deleteTexture(texture);
     gl.deleteBuffer(buffer);
+    gl.deleteBuffer(indices);
     gl.deleteProgram(program);
   });
 }

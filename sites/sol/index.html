@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://denisaganin12-creator.github.io/forma-portfolio/sites/sol/"><meta property="og:url" content="https://denisaganin12-creator.github.io/forma-portfolio/sites/sol/">
 
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="/forma-portfolio/assets/demos/sol/icon.png" type="image/png"><link rel="stylesheet" href="/forma-portfolio/assets/fonts/fonts.css?v=0b677fe59cd5"><link rel="stylesheet" href="/forma-portfolio/assets/projects/fonts.css?v=0b677fe59cd5"><link rel="stylesheet" href="/forma-portfolio/projects.css?v=0b677fe59cd5">
-</head><body class="demo-page demo-sol"><a class="skip" href="#content">К содержанию</a><link rel="stylesheet" href="/forma-portfolio/assets/demos/sol/style.css?v=0b677fe59cd5">
+<link rel="icon" href="/forma-portfolio/assets/demos/sol/icon.png" type="image/png"><link rel="stylesheet" href="/forma-portfolio/assets/fonts/fonts.css?v=be838703cdd6"><link rel="stylesheet" href="/forma-portfolio/assets/projects/fonts.css?v=be838703cdd6"><link rel="stylesheet" href="/forma-portfolio/projects.css?v=be838703cdd6">
+</head><body class="demo-page demo-sol"><a class="skip" href="#content">К содержанию</a><link rel="stylesheet" href="/forma-portfolio/assets/demos/sol/style.css?v=be838703cdd6">
 <div class="bistro">
   <header class="bistro-header">
     <a class="bistro-brand" href="#content" aria-label="SÓL, главная">SÓL<span aria-hidden="true">.</span></a>
@@ -43,32 +43,60 @@
     <section class="bistro-story" id="kitchen" aria-labelledby="sol-story-title">
       <div class="bistro-story-copy">
         <h2 id="sol-story-title">Хороший повод<br>сесть за стол.</h2>
-        <p>SÓL — бистро со средиземноморской кухней. Готовим вокруг понятных продуктов: зелень, спелые овощи, хороший хлеб и масло. Меню меняется вместе с сезоном.</p>
-        <p>Заказать можно несколько блюд на общий стол или остановиться на пасте и лимонном тарте.</p>
+        <p>В SÓL любят длинные обеды. Пока на кухне варят пасту, разломите горячую фокаччу и соберите ею сок спелых томатов с оливковым маслом.</p>
+        <p>Закуски подаём на общий стол. Оставьте место для лимонного тарта и чашки эспрессо.</p>
       </div>
       <figure class="bistro-story-photo"><img src="/forma-portfolio/assets/projects/sol-photo.webp" width="1500" height="1001" alt="Фарфалле с базиликовым песто, зеленью и томатами" loading="lazy" decoding="async"></figure>
     </section>
     <section class="bistro-reserve" id="reservation" aria-labelledby="sol-reserve-title">
       <div class="bistro-section-intro">
-        <h2 id="sol-reserve-title">Выберите стол</h2>
-        <p class="bistro-hours">Среда — воскресенье<br>12:00–23:00</p>
-        <p>Для компании до шести гостей выберите день и подходящее время.</p>
+        <svg class="bistro-setting" viewBox="0 0 206 104" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="145" cy="42" r="33" fill="#dda05e" stroke="none"/>
+          <path d="M6 90q94-3 191 0m-137 7q51 2 113-1"/>
+          <g transform="rotate(-4 37 48)">
+            <path d="M19 8q21-3 38 0c5 25 3 41-17 43C18 51 14 33 19 8Z M39 51v29q-3 3-16 4 18 3 32 0-13-2-16-4"/>
+            <path fill="currentColor" d="M21 29q15-4 34-1-1 18-16 19-16 0-18-18Z"/>
+            <path d="M23 14q-1 3-1 9"/>
+          </g>
+          <path fill="#efe1cc" d="M64 60q60-6 123 0c-13 17-30 24-62 24-29 0-47-6-61-24Z"/>
+          <path d="M65 60q55 7 120 0m-85 23 1 4q24 2 49 0l1-4"/>
+          <path fill="#efe1cc" d="M94 61C82 41 119 24 132 44c5 8-3 14-11 18m2-1c16-25 44-27 45-1"/>
+          <path d="M105 44c-5 0-10 7-8 11m29-15q-10-18-30-19m5 2q-11-10-30-6c13 10 20 10 30 6Zm11 4q-5-12-21-19c3 8 9 14 21 19ZM142 48q9-14 29-18m-13 4q7-16 25-15c-7 9-14 13-25 15Z"/>
+        </svg>
+        <h2 id="sol-reserve-title">Столик в SÓL</h2>
+        <p class="bistro-hours">Со среды по воскресенье, 12:00–23:00</p>
+        <p>Выберите день и время для компании до шести гостей. Расписание открыто на две недели.</p>
       </div>
       <form class="bistro-form" data-sol-reserve hidden>
+        <fieldset class="bistro-options bistro-date-options">
+          <legend>День визита <span class="bistro-month" data-sol-month aria-hidden="true"></span></legend>
+          <div class="bistro-options-grid bistro-days" data-sol-days></div>
+        </fieldset>
         <div class="bistro-fields">
-          <label for="sol-date">Дата<input type="date" id="sol-date" name="date" required></label>
-          <label for="sol-guests">Гости<select id="sol-guests" name="guests">
-            <option value="1">1 гость</option><option value="2" selected>2 гостя</option>
-            <option value="3">3 гостя</option><option value="4">4 гостя</option>
-            <option value="5">5 гостей</option><option value="6">6 гостей</option>
-          </select></label>
+          <fieldset class="bistro-options">
+            <legend>Гости</legend>
+            <div class="bistro-options-grid bistro-guests">
+              <label class="bistro-option"><input type="radio" name="guests" value="1" aria-label="1 гость"><span>1</span></label>
+              <label class="bistro-option"><input type="radio" name="guests" value="2" aria-label="2 гостя" checked><span>2</span></label>
+              <label class="bistro-option"><input type="radio" name="guests" value="3" aria-label="3 гостя"><span>3</span></label>
+              <label class="bistro-option"><input type="radio" name="guests" value="4" aria-label="4 гостя"><span>4</span></label>
+              <label class="bistro-option"><input type="radio" name="guests" value="5" aria-label="5 гостей"><span>5</span></label>
+              <label class="bistro-option"><input type="radio" name="guests" value="6" aria-label="6 гостей"><span>6</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="bistro-options">
+            <legend>Время</legend>
+            <div class="bistro-options-grid bistro-times" data-sol-times></div>
+          </fieldset>
         </div>
-        <fieldset class="bistro-slots"><legend>Время</legend><div class="bistro-times" data-sol-times></div></fieldset>
         <p class="bistro-unavailable" data-sol-unavailable role="status" hidden></p>
         <div class="bistro-reserve-actions">
           <button type="submit" class="bistro-action">Проверить выбор <span aria-hidden="true">↗</span></button>
         </div>
-        <p class="bistro-receipt" data-sol-receipt role="status" tabindex="-1" hidden></p>
+        <div class="bistro-receipt" data-sol-receipt role="status" hidden>
+          <strong data-sol-summary></strong>
+          <p>Это пример записи. Столик не забронирован.</p>
+        </div>
       </form>
       <noscript><p>Чтобы выбрать дату и время, включите JavaScript.</p></noscript>
     </section>
@@ -79,4 +107,4 @@
     <a href="/forma-portfolio/projects/sol/">К кейсу <span aria-hidden="true">↗</span></a>
   </footer>
 </div>
-<script type="module" src="/forma-portfolio/assets/demos/sol/reservations.js?v=0b677fe59cd5"></script></body></html>
+<script type="module" src="/forma-portfolio/assets/demos/sol/reservations.js?v=be838703cdd6"></script></body></html>

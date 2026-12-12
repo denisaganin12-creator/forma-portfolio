@@ -105,17 +105,6 @@ html {
 #mobile-menu nav a:is(:hover, :focus-visible) {
   color: var(--accent);
 }
-.hero-live {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  scale: 1.025;
-  pointer-events: none;
-}
-.hero-load {
-  display: none;
-}
 .work-cursor {
   display: none;
 }
@@ -288,25 +277,6 @@ html {
   #mobile-menu nav a:nth-child(6) {
     animation-delay: 190ms;
   }
-  html:not([data-returning]) .hero-scene.scene-ready .hero-load {
-    display: flex;
-    align-items: baseline;
-    position: absolute;
-    z-index: 2;
-    translate: -50% -50%;
-    left: 76%;
-    top: 54%;
-    place-items: center;
-    color: #bab0a6;
-    font-size: clamp(1.5rem, 5vw, 4.5rem);
-    font-weight: 680;
-    letter-spacing: -0.12em;
-    animation: signature 0.58s ease-out both;
-  }
-  .hero-load b {
-    color: var(--accent);
-    display: inline;
-  }
   html[data-returning]
     :is(.headline-line, .offer-aside, .offer-scroll, .hero-plate img) {
     animation-duration: 0.24s;
@@ -357,7 +327,7 @@ html[data-graphics-quality="reduced"] *,
 html[data-graphics-quality="reduced"] *::before,
 html[data-graphics-quality="reduced"] *::after {
   animation: none !important;
-  transition-duration: 0.01ms !important;
+  transition: none !important;
 }
 .no-script-nav {
   padding-block: 0.7rem;

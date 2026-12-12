@@ -109,8 +109,16 @@ button.addEventListener("click", async () => {
     button.disabled = false;
   }
 });
-slider.addEventListener("input", () => {
+function updatePitch() {
+  const min = Number(slider.min);
+  const position = (Number(slider.value) - min) / (Number(slider.max) - min);
+  slider.style.setProperty("--pitch", (100 * position) + "%");
   output.textContent = slider.value + " Гц";
+  slider.setAttribute("aria-valuetext", output.textContent);
+}
+updatePitch();
+slider.addEventListener("input", () => {
+  updatePitch();
   if (oscillator)
     oscillator.frequency.setTargetAtTime(
       Number(slider.value),

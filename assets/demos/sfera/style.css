@@ -41,7 +41,7 @@
   display: inline-flex;
   align-items: center;
   font: 500 2.25rem/1 var(--sf-display);
-  letter-spacing: -.075em;
+  letter-spacing: -.042em;
   text-decoration: none;
 }
 
@@ -122,7 +122,7 @@
 .sf-hero h1 {
   margin-block: .16em .18em;
   font: 500 clamp(4.5rem, 8.6vw, 8.85rem)/.84 var(--sf-display);
-  letter-spacing: -.064em;
+  letter-spacing: -.04em;
 }
 
 .sf-lead {
@@ -178,7 +178,7 @@
 .sf-method h2 {
   margin-block: .18em .19em;
   font: 500 clamp(3.8rem, 7.1vw, 6.8rem)/.86 var(--sf-display);
-  letter-spacing: -.06em;
+  letter-spacing: -.035em;
 }
 
 .sf-schedule-copy > p:last-child {
@@ -236,9 +236,9 @@
 
 .sf-class {
   display: grid;
-  grid-template-columns: minmax(3.35rem, .34fr) minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(4rem, .23fr) minmax(0, 1fr) max-content;
   align-items: center;
-  gap: clamp(.7rem, 3vw, 2rem);
+  gap: clamp(.7rem, 2.4vw, 1.7rem);
   padding-block: .92rem;
   min-height: 5.5rem;
   border-bottom: 1px solid var(--sf-line);
@@ -502,6 +502,29 @@
   }
 }
 
+@media (max-width: 430px) {
+  .sf-class {
+    grid-template-columns: 3.18rem minmax(0, 1fr);
+    row-gap: 0;
+    padding-block: .8rem .35rem;
+  }
+  .sf-class-action {
+    grid-column: 2;
+    justify-self: start;
+    padding-inline: 0;
+    min-width: 62px;
+    text-align: left;
+  }
+  .sf-dialog-actions > button {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .sf-dialog h2 {
+    padding-right: .25rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .sf-primary,
   .sf-day,
@@ -509,6 +532,9 @@
   .sf-dialog-cancel {
     transition: color .18s ease, background-color .18s ease;
   }
+  .sf-hero-photo {animation:demo-photo-in 1.75s cubic-bezier(.2,.79,.22,1) both}
+  .sf-hero-copy {animation:demo-type-in .8s cubic-bezier(.2,.79,.22,1) both}
+  .sf-visit-list details[open] p {animation:sf-open .21s ease-out both}
   .sf-interactive .sf-day-panel:not([hidden]),
   .sf-dialog[open] {
     animation: sf-open .2s ease-out both;

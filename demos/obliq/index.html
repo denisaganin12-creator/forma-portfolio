@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://denisaganin12-creator.github.io/forma-portfolio/sites/obliq/"><meta property="og:url" content="https://denisaganin12-creator.github.io/forma-portfolio/sites/obliq/">
 
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="/forma-portfolio/assets/demos/obliq/icon.png" type="image/png"><link rel="stylesheet" href="/forma-portfolio/assets/fonts/fonts.css?v=0b677fe59cd5"><link rel="stylesheet" href="/forma-portfolio/assets/projects/fonts.css?v=0b677fe59cd5"><link rel="stylesheet" href="/forma-portfolio/projects.css?v=0b677fe59cd5">
-</head><body class="demo-page demo-obliq"><a class="skip" href="#content">К содержанию</a><link rel="stylesheet" href="/forma-portfolio/assets/demos/obliq/style.css?v=0b677fe59cd5">
+<link rel="icon" href="/forma-portfolio/assets/demos/obliq/icon.png" type="image/png"><link rel="stylesheet" href="/forma-portfolio/assets/fonts/fonts.css?v=be838703cdd6"><link rel="stylesheet" href="/forma-portfolio/assets/projects/fonts.css?v=be838703cdd6"><link rel="stylesheet" href="/forma-portfolio/projects.css?v=be838703cdd6">
+</head><body class="demo-page demo-obliq"><a class="skip" href="#content">К содержанию</a><link rel="stylesheet" href="/forma-portfolio/assets/demos/obliq/style.css?v=be838703cdd6">
 <div class="obq-site" id="ob-start">
   <header class="obq-header obq-width">
     <a class="obq-logo" href="#ob-start" aria-label="OBLIQ, в начало">OBLIQ<span aria-hidden="true">.</span></a>
@@ -86,21 +86,23 @@
           <p class="obq-contact-copy">Опишите участок или пространство и желаемые изменения. Скачайте короткий бриф, чтобы использовать его при обсуждении проекта.</p>
         </div>
         <noscript><p>Для сборки и скачивания брифа включите JavaScript.</p></noscript>
-        <form class="obq-form" data-obq-inquiry hidden>
-          <label>Формат проекта
-            <select name="type">
-              <option>Загородный дом</option>
-              <option>Интерьер</option>
-              <option>Общественное пространство</option>
-              <option>Другое</option>
-            </select>
-          </label>
+        <form class="obq-form" data-obq-inquiry novalidate hidden>
+          <fieldset class="obq-format">
+            <legend>Формат проекта</legend>
+            <div class="obq-format-grid">
+              <label><input type="radio" name="type" value="Загородный дом" checked><span>Загородный дом</span></label>
+              <label><input type="radio" name="type" value="Интерьер"><span>Интерьер</span></label>
+              <label><input type="radio" name="type" value="Общественное пространство"><span>Общественное пространство</span></label>
+              <label><input type="radio" name="type" value="Другое"><span>Другое</span></label>
+            </div>
+          </fieldset>
           <label>Место <span class="obq-optional">необязательно</span>
             <input name="location" maxlength="120" placeholder="Город или особенности участка">
           </label>
           <label>Что нужно спроектировать?
-            <textarea name="description" rows="3" maxlength="1500" placeholder="Например, дом на участке со склоном и видом на лес" required></textarea>
+            <textarea name="description" aria-describedby="obq-error" rows="3" maxlength="1500" placeholder="Например, дом на участке со склоном и видом на лес" required></textarea>
           </label>
+          <p class="obq-error" id="obq-error" role="alert"></p>
           <p id="obq-form-note">Файл сохранится на вашем устройстве.</p>
           <button type="submit" class="obq-download" aria-describedby="obq-form-note">Скачать бриф <span aria-hidden="true">↘</span></button>
           <p class="obq-result" data-obq-status role="status"></p>
@@ -117,4 +119,4 @@
     </div>
   </footer>
 </div>
-<script type="module" src="/forma-portfolio/assets/demos/obliq/inquiry.js?v=0b677fe59cd5"></script></body></html>
+<script type="module" src="/forma-portfolio/assets/demos/obliq/inquiry.js?v=be838703cdd6"></script></body></html>

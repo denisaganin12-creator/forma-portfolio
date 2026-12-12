@@ -1,3 +1,17 @@
+function parseDate(value) {
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  const dayFirst = /^(\d{2})[./-]?(\d{2})[./-]?(\d{4})$/.exec(value);
+  if (!iso && !dayFirst) return null;
+  const [year, month, day] = iso ? iso.slice(1) : dayFirst.slice(1).reverse();
+  if (Number(year) === 0) return null;
+
+  const normalized = [year, month, day].join("-");
+  const date = new Date(normalized + "T12:00:00Z");
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== normalized)
+    return null;
+  return date;
+}
+
 const form = document.querySelector("[data-configurator]");
 
 if (form instanceof HTMLFormElement) {
@@ -19,7 +33,7 @@ if (form instanceof HTMLFormElement) {
   const list = (data, name) => data.getAll(name).map(String).join(", ");
   function details() {
     const data = new FormData(/** @type {HTMLFormElement} */ (form));
-    const targetDate = read(data, "date");
+    const targetDate = parseDate(read(data, "date"));
     const timing = read(data, "deadline");
     const dateRequired = timing === "К определённой дате";
     const deadline =
@@ -27,12 +41,13 @@ if (form instanceof HTMLFormElement) {
         ? new Intl.DateTimeFormat("ru-RU", {
             dateStyle: "long",
             timeZone: "UTC",
-          }).format(new Date(targetDate + "T12:00:00Z"))
+          }).format(targetDate)
         : timing;
     return {
       data,
       deadline,
       dateRequired,
+      targetDate,
       rows: [
         ["Тип сайта", read(data, "type")],
         ["Объём", read(data, "pages")],
@@ -49,9 +64,9 @@ if (form instanceof HTMLFormElement) {
   }
 
   function updateSummary() {
-    const { rows, deadline, dateRequired } = details();
+    const { rows, deadline, dateRequired, targetDate } = details();
     dateLabel.toggleAttribute("hidden", !dateRequired);
-    if (!dateRequired || dateField.value) {
+    if (!dateRequired || targetDate) {
       dateField.removeAttribute("aria-invalid");
       dateWarning.textContent = "";
     }
@@ -88,6 +103,10 @@ if (form instanceof HTMLFormElement) {
   }
 
   form.addEventListener("input", updateSummary);
+  dateField.addEventListener("change", () => {
+    const date = parseDate(dateField.value.trim());
+    if (date) dateField.value = date.toISOString().slice(0, 10).split("-").reverse().join(".");
+  });
   for (const [index, button] of navigation.entries())
     button.addEventListener("click", () => moveTo(index));
   back.addEventListener("click", () => moveTo(step - 1));
@@ -98,10 +117,12 @@ if (form instanceof HTMLFormElement) {
       moveTo(step + 1);
       return;
     }
-    const { data, deadline, dateRequired, rows } = details();
-    if (dateRequired && !dateField.value) {
+    const { data, deadline, dateRequired, targetDate, rows } = details();
+    if (dateRequired && !targetDate) {
       dateField.setAttribute("aria-invalid", "true");
-      dateWarning.textContent = "Укажите желаемую дату запуска.";
+      dateWarning.textContent = dateField.value.trim()
+        ? "Проверьте день, месяц и год."
+        : "Укажите желаемую дату запуска.";
       dateField.focus();
       return;
     }

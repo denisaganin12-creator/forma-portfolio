@@ -4,15 +4,23 @@ if (form instanceof HTMLFormElement) {
   const status = form.querySelector("[data-obq-status]");
   form.hidden = false;
 
-  if (description instanceof HTMLTextAreaElement) {
-    description.addEventListener("input", () => description.setCustomValidity(""));
+  const error = form.querySelector("#obq-error");
+  if (description instanceof HTMLTextAreaElement && error) {
+    form.addEventListener("input", () => {
+      if (status) status.textContent = "";
+      if (description.value.trim()) {
+        error.textContent = "";
+        description.removeAttribute("aria-invalid");
+      }
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const fields = new FormData(form);
       const project = String(fields.get("description")).trim();
       if (!project) {
-        description.setCustomValidity("Опишите ваш проект.");
-        description.reportValidity();
+        error.textContent = "Добавьте пару слов о задаче. Например, где будет дом и кто в нём будет жить.";
+        description.setAttribute("aria-invalid", "true");
+        description.focus();
         return;
       }
 
